@@ -13,9 +13,27 @@ export function formatMonth(d: string): string {
   });
 }
 
-/** Formats a range as e.g. "Jan 2024 – Jun 2025" or "Jan 2024 – Present". */
-export function formatDateRange(start: string, end: string | null): string {
-  return `${formatMonth(start)} – ${end ? formatMonth(end) : "Present"}`;
+export function isOngoing(end: string | null): end is null {
+  return end === null;
+}
+
+export type DatePrecision = "month" | "year";
+
+function formatAt(d: string, precision: DatePrecision): string {
+  return precision === "year" ? d.split("-")[0] : formatMonth(d);
+}
+
+/**
+ * Formats a range as e.g. "Jan 2024 – Jun 2025" or "Jan 2024 – Present";
+ * with `precision: "year"`, as e.g. "2015 – 2019" or "2020 – Present".
+ */
+export function formatDateRange(
+  start: string,
+  end: string | null,
+  { precision = "month" }: { precision?: DatePrecision } = {},
+): string {
+  const endText = isOngoing(end) ? "Present" : formatAt(end, precision);
+  return `${formatAt(start, precision)} – ${endText}`;
 }
 
 /**

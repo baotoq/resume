@@ -2,7 +2,7 @@ import { LogoImage } from "@/components/company-logos/LogoImage";
 import { TechStackIcons } from "@/components/techstack-icons/TechStackIcons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { computeDuration, formatDateRange } from "@/lib/dates";
+import { computeDuration, formatDateRange, isOngoing } from "@/lib/dates";
 import type { ExperienceEntry } from "@/lib/resume-schema";
 import { ExperienceImageGallery } from "./components/ExperienceImageGallery";
 import { HighlightedBullet } from "./components/HighlightedBullet";
@@ -36,7 +36,7 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
         />
 
         {experience.map((entry) => {
-          const isCurrent = entry.endDate === null;
+          const isCurrent = isOngoing(entry.endDate);
 
           return (
             <div
