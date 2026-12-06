@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -17,7 +17,9 @@
       "!test-results",
       "!.vitest-cache",
       "!types/validator.ts",
-      "!types/routes.d.ts"
+      "!types/routes.d.ts",
+      "!types/cache-life.d.ts",
+      "!public/**/*.svg"
     ]
   },
   "formatter": {
@@ -28,7 +30,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noUnknownAtRules": "off"
       }
@@ -40,7 +42,8 @@
   },
   "css": {
     "parser": {
-      "cssModules": true
+      "cssModules": true,
+      "tailwindDirectives": true
     }
   },
   "assist": {
@@ -49,5 +52,18 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/ui/**"],
+      "assist": {
+        "enabled": false
+      }
+    }
+  ]
 }

@@ -116,9 +116,9 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                         </div>
                       )}
                       <ul className="flex flex-col gap-2">
-                        {entry.bullets.map((bullet, i) => (
+                        {entry.bullets.map((bullet) => (
                           <li
-                            key={`${entry.company}-${i}`}
+                            key={bullet}
                             className="text-base leading-relaxed text-foreground text-pretty pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2.5 before:h-1.5 before:w-1.5 before:rounded-full before:bg-border"
                           >
                             <HighlightedBullet>{bullet}</HighlightedBullet>
