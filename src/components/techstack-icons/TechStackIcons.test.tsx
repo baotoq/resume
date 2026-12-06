@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { loadResume } from "@/lib/resume";
 import { TechStackIcons } from "./TechStackIcons";
 
 vi.mock("@lobehub/icons", () => ({
@@ -36,5 +37,26 @@ describe("TechStackIcons", () => {
     const { container } = render(<TechStackIcons stack={["UnknownTech"]} />);
     expect(screen.getByText("UnknownTech")).toBeInTheDocument();
     expect(container.querySelector("svg")).toBeNull();
+  });
+});
+
+describe("TechStackIcons (resume data contract)", () => {
+  it("renders an icon, not a text badge, for every tech_stack value in resume.md", () => {
+    // Arrange
+    const stack = [
+      ...new Set(
+        loadResume().resume.experience.flatMap((e) => e.tech_stack ?? []),
+      ),
+    ];
+
+    // Act
+    const { container } = render(<TechStackIcons stack={stack} />);
+
+    // Assert
+    const unresolved = Array.from(
+      container.querySelectorAll('[data-slot="badge"]'),
+      (badge) => badge.textContent,
+    );
+    expect(unresolved, "add these to TECH_ICON_MAP").toEqual([]);
   });
 });

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadResume, parseResumeString, toPersonSchema } from "./resume";
 import type { ResumeData } from "./resume-schema";
@@ -37,6 +39,26 @@ describe("loadResume — real resume.md schema guard", () => {
       expect(typeof entry.logo_url, `experience[${i}].logo_url`).toBe("string");
       expect(typeof entry.link, `experience[${i}].link`).toBe("string");
     }
+  });
+
+  it("every local logo_url points to a file in public/", () => {
+    // Arrange
+    const logoUrls = [
+      ...resume.experience,
+      ...(resume.education ?? []),
+      ...(resume.certifications ?? []),
+    ]
+      .map((entry) => entry.logo_url)
+      .filter((url): url is string => url?.startsWith("/") ?? false);
+
+    // Act
+    const missing = logoUrls.filter(
+      (url) => !fs.existsSync(path.join(process.cwd(), "public", url)),
+    );
+
+    // Assert
+    expect(logoUrls.length).toBeGreaterThan(0);
+    expect(missing, "logo_url files missing from public/").toEqual([]);
   });
 
   it("skills is a Record<string, string>", () => {
