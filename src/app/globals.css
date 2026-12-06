@@ -5,6 +5,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant print (&:where([data-print], [data-print] *));
 
 :root {
   --background: oklch(0.985 0 0);
@@ -206,35 +207,15 @@ body {
   }
 }
 
-@media print {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  * {
-    text-rendering: geometricPrecision !important;
-    -webkit-font-smoothing: antialiased !important;
-    font-variant-ligatures: none !important;
-    font-kerning: none !important;
-    letter-spacing: 0px !important;
-    word-spacing: 0px !important;
-    font-feature-settings:
-      "kern" 0,
-      "liga" 0 !important;
-  }
-  p,
-  span,
-  li,
-  a {
-    text-rendering: geometricPrecision !important;
-  }
-  .skip-link {
-    display: none !important;
-  }
+[data-print] *,
+[data-print] *::before,
+[data-print] *::after {
+  animation: none !important;
+  transition: none !important;
 }
-
+[data-print] .skip-link {
+  display: none !important;
+}
 [data-print] * {
   text-rendering: geometricPrecision !important;
   -webkit-font-smoothing: antialiased !important;
@@ -255,17 +236,6 @@ body {
 [data-print] [data-pdf-trigger],
 [data-print] [data-pdf-hidden] {
   display: none;
-}
-[data-pdf-only] {
-  display: none;
-}
-[data-print] [data-pdf-only] {
-  display: block !important;
-}
-@media print {
-  [data-pdf-only] {
-    display: block !important;
-  }
 }
 [data-print] article {
   break-inside: avoid;
@@ -337,12 +307,4 @@ html[data-print],
 }
 [data-print] [data-timeline-wrap] {
   padding-left: 0 !important;
-}
-[data-print] [data-pdf-break-after] {
-  break-after: page;
-  page-break-after: always;
-}
-[data-print] [data-pdf-break-after]:last-child {
-  break-after: auto;
-  page-break-after: auto;
 }

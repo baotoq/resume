@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Lato, Roboto_Mono } from "next/font/google";
+import { PrintModeListener } from "@/lib/print-mode";
 import { loadResume } from "@/lib/resume";
 import "./globals.css";
 
@@ -73,6 +74,7 @@ export default function RootLayout({
       className={`${lato.variable} ${robotoMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <PrintModeListener />
         {children}
         {process.env.VERCEL && (
           <>

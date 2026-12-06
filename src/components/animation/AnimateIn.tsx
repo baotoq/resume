@@ -1,51 +1,16 @@
 "use client";
 
 import { domAnimation, LazyMotion, MotionConfig, m } from "framer-motion";
-import { type ReactNode, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
+import { usePrintMode } from "@/lib/print-mode";
 
 interface AnimateInProps {
   children: ReactNode;
   delay?: number;
 }
 
-type Listener = () => void;
-const listeners = new Set<Listener>();
-let observer: MutationObserver | null = null;
-
-function subscribe(listener: Listener) {
-  if (listeners.size === 0) {
-    observer = new MutationObserver(() => {
-      for (const l of listeners) l();
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-print"],
-    });
-  }
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0) {
-      observer?.disconnect();
-      observer = null;
-    }
-  };
-}
-
-function getSnapshot(): boolean {
-  return document.documentElement.hasAttribute("data-print");
-}
-
-function getServerSnapshot(): boolean {
-  return false;
-}
-
 export function AnimateIn({ children, delay = 0 }: AnimateInProps) {
-  const isPrint = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
+  const isPrint = usePrintMode();
 
   if (isPrint) {
     return <div suppressHydrationWarning>{children}</div>;
