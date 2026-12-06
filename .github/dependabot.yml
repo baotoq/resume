@@ -15,6 +15,21 @@ updates:
     cooldown:
       default-days: 7
       semver-patch-days: 3
+    # Held back until the code is migrated:
+    # - @lobehub/icons 6 needs a @lobehub/ui export (useThemeMode) that 5.x lacks.
+    # - Biome >2.2 lints Markdown/SVG and can't parse Tailwind directives in globals.css.
+    # - @vitejs/plugin-react 6 needs Vite 8; vitest still installs Vite 7.
+    # - @types/node follows the Node major the project runs on (24).
+    ignore:
+      - dependency-name: "@lobehub/icons"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@biomejs/biome"
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       # Bundle every npm update (prod + dev, major/minor/patch) into a single PR.
       all-dependencies:
