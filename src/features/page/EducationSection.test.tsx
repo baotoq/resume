@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { parseResumeFile } from "@/lib/parse-resume";
+import { loadResume } from "@/lib/resume";
 import type { EducationEntry } from "@/lib/resume-schema";
 import { EducationSection } from "./EducationSection";
 
-const { education = [] } = parseResumeFile();
+const { education = [] } = loadResume().resume;
 
 describe("EducationSection (data contract)", () => {
   it("renders nothing when there are no entries", () => {

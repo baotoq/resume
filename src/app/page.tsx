@@ -3,25 +3,13 @@ import { CertificationsSection } from "@/features/page/CertificationsSection";
 import { EducationSection } from "@/features/page/EducationSection";
 import { Header } from "@/features/page/Header";
 import { WorkExperience } from "@/features/page/WorkExperience";
-import { parseResumeFile } from "@/lib/parse-resume";
+import { loadResume, toPersonSchema } from "@/lib/resume";
 
 export const dynamic = "force-static";
 
 export default function Page() {
-  const resume = parseResumeFile();
-
-  const email = process.env.EMAIL ?? "";
-  const phone = process.env.PHONE ?? "";
-
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: resume.name,
-    jobTitle: resume.title,
-    description: resume.bio,
-    ...(email ? { email } : {}),
-    sameAs: [resume.github, resume.linkedin].filter(Boolean),
-  };
+  const { resume, contact } = loadResume();
+  const personSchema = toPersonSchema(resume, contact);
 
   return (
     <main
@@ -41,7 +29,7 @@ export default function Page() {
       />
       <div className="relative z-10 mx-auto max-w-3xl flex flex-col gap-8">
         <AnimateIn delay={0}>
-          <Header resume={resume} email={email} phone={phone} />
+          <Header resume={resume} email={contact.email} phone={contact.phone} />
         </AnimateIn>
         <AnimateIn delay={0.1}>
           <WorkExperience experience={resume.experience} />

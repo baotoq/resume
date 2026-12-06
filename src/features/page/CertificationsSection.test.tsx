@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { parseResumeFile } from "@/lib/parse-resume";
+import { loadResume } from "@/lib/resume";
 import { CertificationsSection } from "./CertificationsSection";
 
-const { certifications = [] } = parseResumeFile();
+const { certifications = [] } = loadResume().resume;
 
 describe("CertificationsSection (data contract)", () => {
   it("renders nothing when there are no certifications", () => {
