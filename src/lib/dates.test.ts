@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { computeDuration, formatDateRange, formatMonth } from "./dates";
+import {
+  computeDuration,
+  formatDateRange,
+  formatMonth,
+  isOngoing,
+} from "./dates";
 
 describe("formatMonth", () => {
   it('formats "2024-01" as "Jan 2024"', () => {
@@ -18,6 +23,28 @@ describe("formatDateRange", () => {
 
   it("formats an open range as Present", () => {
     expect(formatDateRange("2024-01", null)).toBe("Jan 2024 – Present");
+  });
+
+  it("formats a closed range at year precision", () => {
+    expect(formatDateRange("2015-09", "2019-06", { precision: "year" })).toBe(
+      "2015 – 2019",
+    );
+  });
+
+  it("formats an open range at year precision as Present", () => {
+    expect(formatDateRange("2020-09", null, { precision: "year" })).toBe(
+      "2020 – Present",
+    );
+  });
+});
+
+describe("isOngoing", () => {
+  it("is true for a null end date", () => {
+    expect(isOngoing(null)).toBe(true);
+  });
+
+  it("is false for a set end date", () => {
+    expect(isOngoing("2025-06")).toBe(false);
   });
 });
 

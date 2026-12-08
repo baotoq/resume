@@ -1,13 +1,13 @@
 import { ImageResponse } from "next/og";
-import { parseResumeFile } from "@/lib/parse-resume";
+import { loadResume } from "@/lib/resume";
 
-export const alt = "To Quoc Bao — Senior Software Engineer";
+const { resume } = loadResume();
+
+export const alt = `${resume.name} — ${resume.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  const resume = parseResumeFile();
-
   return new ImageResponse(
     <div
       style={{

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
+import { formatDateRange } from "@/lib/dates";
 import type { EducationEntry } from "@/lib/resume-schema";
 
 interface EducationSectionProps {
@@ -43,10 +44,9 @@ export function EducationSection({ education }: EducationSectionProps) {
                       </div>
                       <div className="flex flex-col items-end gap-1 shrink-0">
                         <span className="text-sm font-extrabold text-muted-foreground tabular">
-                          {entry.startDate.slice(0, 4)} –{" "}
-                          {entry.endDate
-                            ? entry.endDate.slice(0, 4)
-                            : "Present"}
+                          {formatDateRange(entry.startDate, entry.endDate, {
+                            precision: "year",
+                          })}
                         </span>
                       </div>
                     </div>

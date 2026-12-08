@@ -20,10 +20,10 @@ jobs:
     # cdn.playwright.dev. That download has no idle timeout and stalls on GitHub
     # runners, repeatedly hanging the job until the timeout fired.
     # The tag MUST stay pinned to the @playwright/test version in package.json
-    # (1.59.1). On mismatch Playwright fails fast ("executable doesn't exist"),
+    # (1.65.2). On mismatch Playwright fails fast ("executable doesn't exist"),
     # so drift is loud, not a silent stall — bump both together.
     container:
-      image: mcr.microsoft.com/playwright:v1.59.1-noble
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --user 1001
     permissions:
       contents: write

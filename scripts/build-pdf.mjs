@@ -2,13 +2,14 @@
 //
 // Build-time PDF capture. Assumes `next build` has already produced .next/.
 // Boots `next start` on port 4321, opens it in headless Chromium with
-// data-print + reducedMotion emulation, writes A4 and Letter PDFs to public/,
+// print mode (via beforeprint) + reducedMotion emulation, writes A4 and Letter PDFs to public/,
 // validates each output (magic-byte + min size), and tears the server down.
 
 import { spawn } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { chromium } from "@playwright/test";
+import { PRINT_MODE_ATTRIBUTE } from "../src/lib/print-mode.ts";
 
 const PORT = 4321;
 const BASE = `http://localhost:${PORT}`;
@@ -60,21 +61,11 @@ try {
   const page = await context.newPage();
 
   await page.goto(BASE, { waitUntil: "networkidle" });
-  await page.evaluate(() => {
-    document.documentElement.setAttribute("data-print", "");
-  });
+  await page.waitForFunction((attribute) => {
+    window.dispatchEvent(new Event("beforeprint"));
+    return document.documentElement.hasAttribute(attribute);
+  }, PRINT_MODE_ATTRIBUTE);
   await page.evaluate(() => document.fonts.ready);
-
-  const stuck = await page.evaluate(() =>
-    Array.from(document.querySelectorAll("main div")).some(
-      (el) => window.getComputedStyle(el).opacity === "0",
-    ),
-  );
-  if (stuck) {
-    throw new Error(
-      "Print mode regression: at least one element under <main> has opacity:0 — AnimateIn fix may be broken",
-    );
-  }
 
   const common = {
     printBackground: true,

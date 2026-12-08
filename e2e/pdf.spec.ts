@@ -1,16 +1,21 @@
 import { expect, test } from "@playwright/test";
+import { PRINT_MODE_ATTRIBUTE } from "../src/lib/print-mode";
 
 test.describe("print mode visual state", () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
     await page.goto("/");
-    await page.evaluate(() => {
-      document.documentElement.setAttribute("data-print", "");
-    });
+    await page.waitForFunction((attribute) => {
+      window.dispatchEvent(new Event("beforeprint"));
+      return document.documentElement.hasAttribute(attribute);
+    }, PRINT_MODE_ATTRIBUTE);
   });
 
-  test("html has data-print attribute", async ({ page }) => {
-    await expect(page.locator("html")).toHaveAttribute("data-print", "");
+  test("beforeprint puts html in print mode", async ({ page }) => {
+    await expect(page.locator("html")).toHaveAttribute(
+      PRINT_MODE_ATTRIBUTE,
+      "",
+    );
   });
 
   test("download pill is hidden", async ({ page }) => {

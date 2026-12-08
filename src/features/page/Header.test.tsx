@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { parseResumeFile } from "@/lib/parse-resume";
+import { loadResume } from "@/lib/resume";
 import { Header } from "./Header";
 
-const resume = parseResumeFile();
+const { resume } = loadResume();
 
 describe("Header (data contract)", () => {
   it("renders the resume name as the page h1", () => {

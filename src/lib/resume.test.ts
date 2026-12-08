@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
-import { parseResumeFile, parseResumeString } from "./parse-resume";
+import fs from "node:fs";
+import path from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { loadResume, parseResumeString, toPersonSchema } from "./resume";
+import type { ResumeData } from "./resume-schema";
 
-describe("parseResumeFile — real resume.md schema guard", () => {
-  const resume = parseResumeFile();
+describe("loadResume — real resume.md schema guard", () => {
+  const { resume } = loadResume();
 
   it("has required top-level string fields", () => {
     expect(typeof resume.name).toBe("string");
@@ -36,6 +39,26 @@ describe("parseResumeFile — real resume.md schema guard", () => {
       expect(typeof entry.logo_url, `experience[${i}].logo_url`).toBe("string");
       expect(typeof entry.link, `experience[${i}].link`).toBe("string");
     }
+  });
+
+  it("every local logo_url points to a file in public/", () => {
+    // Arrange
+    const logoUrls = [
+      ...resume.experience,
+      ...(resume.education ?? []),
+      ...(resume.certifications ?? []),
+    ]
+      .map((entry) => entry.logo_url)
+      .filter((url): url is string => url?.startsWith("/") ?? false);
+
+    // Act
+    const missing = logoUrls.filter(
+      (url) => !fs.existsSync(path.join(process.cwd(), "public", url)),
+    );
+
+    // Assert
+    expect(logoUrls.length).toBeGreaterThan(0);
+    expect(missing, "logo_url files missing from public/").toEqual([]);
   });
 
   it("skills is a Record<string, string>", () => {
@@ -112,5 +135,74 @@ foo: bar
 ---
 `;
     expect(() => parseResumeString(raw)).toThrow(/foo/);
+  });
+});
+
+describe("loadResume — contact info", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("reads email and phone from the environment", () => {
+    // Arrange
+    vi.stubEnv("EMAIL", "jane@example.com");
+    vi.stubEnv("PHONE", "0123456789");
+
+    // Act
+    const { contact } = loadResume();
+
+    // Assert
+    expect(contact).toEqual({ email: "jane@example.com", phone: "0123456789" });
+  });
+
+  it("uses empty strings when email and phone are not set", () => {
+    // Arrange
+    vi.stubEnv("EMAIL", undefined);
+    vi.stubEnv("PHONE", undefined);
+
+    // Act
+    const { contact } = loadResume();
+
+    // Assert
+    expect(contact).toEqual({ email: "", phone: "" });
+  });
+});
+
+describe("toPersonSchema", () => {
+  const resume: ResumeData = {
+    name: "Jane Doe",
+    title: "Engineer",
+    github: "https://github.com/jane",
+    linkedin: "https://linkedin.com/in/jane",
+    bio: "Builds things.",
+    experience: [],
+    skills: {},
+  };
+
+  it("builds a schema.org Person from the resume and contact info", () => {
+    // Act
+    const schema = toPersonSchema(resume, {
+      email: "jane@example.com",
+      phone: "0123456789",
+    });
+
+    // Assert
+    expect(schema).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Jane Doe",
+      jobTitle: "Engineer",
+      description: "Builds things.",
+      email: "jane@example.com",
+      sameAs: ["https://github.com/jane", "https://linkedin.com/in/jane"],
+    });
+  });
+
+  it("leaves out email when it is empty", () => {
+    // Act
+    const schema = toPersonSchema(resume, { email: "", phone: "" });
+
+    // Assert
+    expect(schema).not.toHaveProperty("email");
   });
 });
