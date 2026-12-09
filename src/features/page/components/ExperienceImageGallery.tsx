@@ -11,14 +11,14 @@ interface ExperienceImageGalleryProps {
 export function ExperienceImageGallery({
   images,
 }: ExperienceImageGalleryProps) {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [shownIndex, setShownIndex] = useState(0);
 
   if (images.length === 0) return null;
 
   const openLightbox = (index: number) => {
-    setSelectedIndex(index);
-    setLightboxOpen(true);
+    setShownIndex(index);
+    setOpen(true);
   };
 
   return (
@@ -44,9 +44,10 @@ export function ExperienceImageGallery({
 
       <ImageLightbox
         images={images}
-        initialIndex={selectedIndex}
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
+        index={shownIndex}
+        onIndexChange={setShownIndex}
+        open={open}
+        onOpenChange={setOpen}
       />
     </>
   );

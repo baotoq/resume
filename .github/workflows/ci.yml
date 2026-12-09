@@ -6,6 +6,9 @@ on:
       - "public/*.pdf"
   pull_request:
     branches: ["master"]
+  schedule:
+    - cron: "0 3 1 * *"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -71,15 +74,13 @@ jobs:
               - 'pnpm-lock.yaml'
       - name: Build PDFs
         if: |
-          github.event_name == 'push'
-          && github.ref == 'refs/heads/master'
-          && steps.pdf-changes.outputs.sources == 'true'
+          github.ref == 'refs/heads/master'
+          && (github.event_name != 'push' || steps.pdf-changes.outputs.sources == 'true')
         run: pnpm run build:pdf
       - name: Commit regenerated PDFs
         if: |
-          github.event_name == 'push'
-          && github.ref == 'refs/heads/master'
-          && steps.pdf-changes.outputs.sources == 'true'
+          github.ref == 'refs/heads/master'
+          && (github.event_name != 'push' || steps.pdf-changes.outputs.sources == 'true')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

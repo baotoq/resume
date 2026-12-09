@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { formatDateRange } from "@/lib/dates";
 import { loadResume } from "@/lib/resume";
+import type { ExperienceEntry } from "@/lib/resume-schema";
 import { WorkExperience } from "./WorkExperience";
 
 // ClaudeCode.Combine reaches for browser internals jsdom lacks; the icon
@@ -57,5 +58,32 @@ describe("WorkExperience (data contract)", () => {
     expect(container.querySelectorAll("[data-tech-stack]")).toHaveLength(
       withStack,
     );
+  });
+});
+
+describe("WorkExperience (ongoing duration)", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("measures an ongoing role's duration up to the current month", () => {
+    // Arrange
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 15));
+    const ongoing: ExperienceEntry = {
+      company: "Acme",
+      role: "Engineer",
+      startDate: "2025-02",
+      endDate: null,
+      bullets: ["Built things"],
+      logo_url: "/acme.svg",
+      link: "https://example.com",
+    };
+
+    // Act
+    render(<WorkExperience experience={[ongoing]} />);
+
+    // Assert
+    expect(screen.getByText("1 yrs 11 mos")).toBeInTheDocument();
   });
 });

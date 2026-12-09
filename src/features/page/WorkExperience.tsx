@@ -12,7 +12,6 @@ interface WorkExperienceProps {
 }
 
 export function WorkExperience({ experience }: WorkExperienceProps) {
-  const now = new Date();
   return (
     <section>
       <h2 className="text-2xl font-semibold leading-[1.2] text-foreground mb-6">
@@ -85,7 +84,6 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                                 {computeDuration(
                                   entry.startDate,
                                   entry.endDate,
-                                  now,
                                 )}
                               </span>
                             </div>

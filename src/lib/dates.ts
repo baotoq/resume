@@ -38,7 +38,8 @@ export function formatDateRange(
 
 /**
  * Computes a human-readable duration between two "YYYY-MM" date strings.
- * endDate === null means the role is ongoing; `now` is used as the end point.
+ * endDate === null means the role is ongoing; `now` (default: the current
+ * time) is used as the end point.
  *
  * Endpoints are inclusive (LinkedIn convention): same-month range returns "1 mos",
  * Jan-Dec same year returns "1 yrs", Jan-Jan next year returns "1 yrs 1 mos".
@@ -52,7 +53,7 @@ export function formatDateRange(
 export function computeDuration(
   startDate: string,
   endDate: string | null,
-  now: Date,
+  now: Date = new Date(),
 ): string {
   const [sy, sm] = startDate.split("-").map(Number);
   const ey = endDate ? Number(endDate.split("-")[0]) : now.getFullYear();
