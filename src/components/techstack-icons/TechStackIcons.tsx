@@ -1,5 +1,6 @@
 import { ClaudeCode } from "@lobehub/icons";
 import Amazonwebservice from "react-devicons/amazonwebservices/original-wordmark";
+import Cosmosdb from "react-devicons/cosmosdb/original";
 import Docker from "react-devicons/docker/original-wordmark";
 import Dotnet from "react-devicons/dotnetcore/original";
 import Facebook from "react-devicons/facebook/original";
@@ -84,6 +85,7 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   grpc: GrpcIcon,
   odoo: OdooIcon,
   claude: ClaudeCombinedIcon,
+  "cosmos db": Cosmosdb,
 };
 
 function normalizeTech(tech: string) {

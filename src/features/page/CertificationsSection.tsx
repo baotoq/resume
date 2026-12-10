@@ -15,13 +15,13 @@ function CertLogo({ entry }: { entry: CertificationEntry }) {
         src={entry.logo_url}
         alt={entry.issuer}
         loading="lazy"
-        className="h-24 w-24 shrink-0 rounded-md object-contain"
+        className="h-16 w-16 shrink-0 rounded-md object-contain"
       />
     );
   }
   const label = entry.abbrev ?? entry.name.slice(0, 3).toUpperCase();
   return (
-    <div className="accent-gradient-bg flex h-24 w-24 shrink-0 items-center justify-center rounded-md text-white font-bold text-xs">
+    <div className="accent-gradient-bg flex h-16 w-16 shrink-0 items-center justify-center rounded-md text-white font-bold text-xs">
       {label}
     </div>
   );
@@ -29,14 +29,14 @@ function CertLogo({ entry }: { entry: CertificationEntry }) {
 
 function CertBody({ entry }: { entry: CertificationEntry }) {
   return (
-    <div className="flex items-center justify-center gap-4">
+    <div className="flex items-center justify-center gap-3">
       <CertLogo entry={entry} />
       <div className="min-w-0 flex flex-col gap-1 max-w-50">
-        <h3 className="text-sm font-semibold text-foreground leading-snug text-balance">
+        <h3 className="text-xs font-semibold text-foreground leading-snug text-balance">
           {entry.name}
         </h3>
-        <p className="text-xs text-foreground/90">{entry.issuer}</p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[11px] text-foreground/90">{entry.issuer}</p>
+        <p className="text-[11px] text-muted-foreground">
           {formatMonth(entry.issuedDate)}
           {entry.expiresDate && <> · {formatMonth(entry.expiresDate)}</>}
         </p>
@@ -55,12 +55,12 @@ export function CertificationsSection({
       <h2 className="text-2xl font-semibold leading-[1.2] text-foreground mb-6">
         Certifications
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         {certifications.map((entry) => {
           const key = `${entry.name}-${entry.issuer}-${entry.issuedDate}`;
           const card = (
-            <Card className="transition-transform hover:scale-[1.01] py-4">
-              <CardContent className="px-4">
+            <Card className="transition-transform hover:scale-[1.01] py-3">
+              <CardContent className="px-3">
                 <CertBody entry={entry} />
               </CardContent>
             </Card>

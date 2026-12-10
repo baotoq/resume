@@ -4,12 +4,23 @@ title: "Senior Software Engineer"
 github: "https://github.com/baotoq"
 linkedin: "https://www.linkedin.com/in/baotoq"
 website: "https://baotoq.dev"
-bio: "*Senior Software Engineer* with *7+ years* building distributed systems across **insurtech**, **e-commerce**, and **SaaS platforms**. Expert in *.NET*, *Golang*, *Kubernetes*, and *GitOps*. Delivered high-throughput, scalable systems and owned the full lifecycle from design to production with a focus on performance and reliability."
+bio: "*Senior Software Engineer* with *8+ years* building distributed systems across **insurtech**, **e-commerce**, and **SaaS platforms**. Expert in *.NET*, *Golang*, *Kubernetes*, and *GitOps*. Delivered high-throughput, scalable systems and owned the full lifecycle from design to production with a focus on performance and reliability."
 experience:
+  - company: "JTL-Software"
+    role: "Senior Software Engineer"
+    startDate: "2026-09"
+    endDate: null
+    description: "*JTL-Software* is a leading German *E-commerce* software company, whose **JTL-Wawi** ERP powers tens of thousands of online merchants across Europe."
+    logo_url: "/jtl_logo.svg"
+    link: "https://www.linkedin.com/company/jtl-software-gmbh"
+    tech_stack: [".NET", "Claude", "React", "Cosmos DB", "MSSQL", "Redis", "Docker", "Kubernetes", "GitHub", "Azure"]
+    bullets:
+      - "Building the *Managed ERP* platform on *Azure*, provisioning and operating hosted **JTL-Wawi** instances for merchants."
+      - "Developing *.NET* services and a Windows **provisioning agent** that deploys, updates and configures ERP installations end to end."
   - company: "CoverGo"
     role: "Senior Software Engineer"
     startDate: "2025-02"
-    endDate: null
+    endDate: "2026-08"
     description: "*CoverGo* is a **Series A** *Insurtech* SaaS startup (raised $17.7M) leading global AI, no-code platform. Enables enterprise insurers to automate the full policy lifecycle in the most flexible, and cost-effective way."
     logo_url: "/covergo_logo.svg"
     link: "https://www.linkedin.com/company/covergo"
