@@ -11,12 +11,21 @@ describe("CertificationsSection (data contract)", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("renders each certification's name and issuer", () => {
+  it("renders featured certifications by full name and the rest by abbreviation, without the issuer text", () => {
     render(<CertificationsSection certifications={certifications} />);
     for (const cert of certifications) {
-      expect(screen.getByText(cert.name)).toBeInTheDocument();
-      expect(screen.getAllByText(cert.issuer).length).toBeGreaterThan(0);
+      const title = cert.featured ? cert.name : (cert.abbrev ?? cert.name);
+      expect(
+        screen.getByRole("heading", { level: 3, name: title }),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(cert.issuer)).toBeNull();
     }
+  });
+
+  it("labels the expiry date as the validity end", () => {
+    render(<CertificationsSection certifications={certifications} />);
+    const expiring = certifications.filter((c) => c.expiresDate).length;
+    expect(screen.getAllByText(/^Valid until /)).toHaveLength(expiring);
   });
 
   it("links certifications that have a url securely in a new tab", () => {

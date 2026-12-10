@@ -14,6 +14,7 @@ export const ExperienceEntrySchema = z
     link: z.string().min(1),
     tech_stack: z.array(z.string()).optional(),
     images: z.array(z.string().min(1)).optional(),
+    collapsed: z.boolean().optional(),
   })
   .strict();
 
@@ -38,6 +39,8 @@ export const CertificationEntrySchema = z
     expiresDate: yearMonth.optional(),
     logo_url: z.string().optional(),
     url: z.string().optional(),
+    featured: z.boolean().optional(),
+    summary: z.string().optional(),
   })
   .strict();
 

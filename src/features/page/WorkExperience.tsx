@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 import { LogoImage } from "@/components/company-logos/LogoImage";
 import { TechStackIcons } from "@/components/techstack-icons/TechStackIcons";
 import { Badge } from "@/components/ui/badge";
@@ -6,6 +8,32 @@ import { computeDuration, formatDateRange, isOngoing } from "@/lib/dates";
 import type { ExperienceEntry } from "@/lib/resume-schema";
 import { ExperienceImageGallery } from "./components/ExperienceImageGallery";
 import { HighlightedBullet } from "./components/HighlightedBullet";
+
+function CollapsibleDetails({
+  collapsed,
+  children,
+}: {
+  collapsed?: boolean;
+  children: ReactNode;
+}) {
+  if (!collapsed) return children;
+  return (
+    <details className="group">
+      <summary
+        data-pdf-hidden
+        className="flex w-fit cursor-pointer list-none items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden"
+      >
+        <span className="group-open:hidden">Show details</span>
+        <span className="hidden group-open:inline">Hide details</span>
+        <ChevronDown
+          className="size-4 transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="flex flex-col gap-2 pt-2">{children}</div>
+    </details>
+  );
+}
 
 interface WorkExperienceProps {
   experience: ExperienceEntry[];
@@ -113,17 +141,19 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                           </p>
                         </div>
                       )}
-                      <ul className="flex flex-col gap-2">
-                        {entry.bullets.map((bullet) => (
-                          <li
-                            key={bullet}
-                            className="text-base leading-relaxed text-foreground text-pretty pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2.5 before:h-1.5 before:w-1.5 before:rounded-full before:bg-border"
-                          >
-                            <HighlightedBullet>{bullet}</HighlightedBullet>
-                          </li>
-                        ))}
-                      </ul>
-                      <ExperienceImageGallery images={entry.images ?? []} />
+                      <CollapsibleDetails collapsed={entry.collapsed}>
+                        <ul className="flex flex-col gap-2">
+                          {entry.bullets.map((bullet) => (
+                            <li
+                              key={bullet}
+                              className="text-base leading-relaxed text-foreground text-pretty pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2.5 before:h-1.5 before:w-1.5 before:rounded-full before:bg-border"
+                            >
+                              <HighlightedBullet>{bullet}</HighlightedBullet>
+                            </li>
+                          ))}
+                        </ul>
+                        <ExperienceImageGallery images={entry.images ?? []} />
+                      </CollapsibleDetails>
                       <TechStackIcons
                         className="pt-2 justify-center"
                         stack={entry.tech_stack}

@@ -308,3 +308,7 @@ html[data-print],
 [data-print] [data-timeline-wrap] {
   padding-left: 0 !important;
 }
+[data-print] details::details-content {
+  content-visibility: visible;
+  display: contents;
+}
