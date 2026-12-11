@@ -14,7 +14,7 @@
   --card-foreground: oklch(0.21 0.006 286);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.006 286);
-  --primary: oklch(0.704 0.1248 178.87);
+  --primary: oklch(0.511 0.096 186.391);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -29,6 +29,9 @@
   --radius: 0.625rem;
   --color-accent-start: #14b8a6;
   --color-accent-end: #10b981;
+  --color-accent-strong-start: #0f766e;
+  --color-accent-strong-end: #047857;
+  --highlight: #1e40af;
 }
 
 @theme inline {
@@ -41,6 +44,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -74,8 +78,8 @@ body {
   .accent-gradient-bg {
     background: linear-gradient(
       135deg,
-      var(--color-accent-start),
-      var(--color-accent-end)
+      var(--color-accent-strong-start),
+      var(--color-accent-strong-end)
     );
   }
 }
@@ -139,8 +143,8 @@ body {
 @utility accent-gradient-text {
   background: linear-gradient(
     135deg,
-    var(--color-accent-start),
-    var(--color-accent-end)
+    var(--color-accent-strong-start),
+    var(--color-accent-strong-end)
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -150,7 +154,7 @@ body {
     background: none !important;
     -webkit-background-clip: unset !important;
     background-clip: unset !important;
-    color: var(--color-accent-start) !important;
+    color: var(--color-accent-strong-start) !important;
   }
 }
 

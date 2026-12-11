@@ -21,7 +21,7 @@ function CollapsibleDetails({
     <details className="group">
       <summary
         data-pdf-hidden
-        className="flex w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-md border border-dashed border-(--color-accent-start)/50 bg-(--color-accent-start)/5 px-3 py-2 text-sm font-semibold text-(--color-accent-start) transition-colors hover:border-(--color-accent-start) hover:bg-(--color-accent-start)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent-start) [&::-webkit-details-marker]:hidden"
+        className="flex w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-md border border-dashed border-(--color-accent-start)/50 bg-(--color-accent-start)/5 px-3 py-2 text-sm font-semibold text-(--color-accent-strong-start) transition-colors hover:border-(--color-accent-start) hover:bg-(--color-accent-start)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent-start) [&::-webkit-details-marker]:hidden"
       >
         <span className="group-open:hidden">Show highlights</span>
         <span className="hidden group-open:inline">Hide highlights</span>

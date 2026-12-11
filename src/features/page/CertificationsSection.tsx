@@ -20,7 +20,7 @@ function CertLogo({
     return (
       <img
         src={entry.logo_url}
-        alt={entry.issuer}
+        alt=""
         loading="lazy"
         className={cn("shrink-0 rounded-md object-contain", className)}
       />
@@ -73,29 +73,6 @@ function CertLink({
   );
 }
 
-function FeaturedCert({ entry }: { entry: CertificationEntry }) {
-  return (
-    <CertLink entry={entry}>
-      <Card className="transition-transform hover:scale-[1.01] py-4">
-        <CardContent className="px-5 flex items-center gap-5">
-          <CertLogo entry={entry} className="h-24 w-24" />
-          <div className="min-w-0 flex flex-col gap-1">
-            <h3 className="text-lg font-semibold text-foreground leading-snug">
-              {entry.name}
-            </h3>
-            {entry.summary && (
-              <p className="text-sm text-foreground/90 text-pretty">
-                {entry.summary}
-              </p>
-            )}
-            <p className="text-xs text-muted-foreground">{validity(entry)}</p>
-          </div>
-        </CardContent>
-      </Card>
-    </CertLink>
-  );
-}
-
 function CompactCert({ entry }: { entry: CertificationEntry }) {
   return (
     <CertLink entry={entry}>
@@ -106,9 +83,9 @@ function CompactCert({ entry }: { entry: CertificationEntry }) {
             <h3 className="text-base font-bold text-foreground leading-none">
               {entry.abbrev ?? entry.name}
             </h3>
-            {entry.abbrev && (
+            {(entry.abbrev || entry.summary) && (
               <p className="text-[11px] text-foreground/90 leading-snug text-balance">
-                {fullName(entry)}
+                {entry.abbrev ? fullName(entry) : entry.summary}
               </p>
             )}
             <p className="text-[11px] text-muted-foreground">
@@ -126,27 +103,23 @@ export function CertificationsSection({
 }: CertificationsSectionProps) {
   if (certifications.length === 0) return null;
 
-  const featured = certifications.filter((c) => c.featured);
-  const others = certifications.filter((c) => !c.featured);
-  const keyOf = (c: CertificationEntry) =>
-    `${c.name}-${c.issuer}-${c.issuedDate}`;
+  const ordered = [
+    ...certifications.filter((c) => c.featured),
+    ...certifications.filter((c) => !c.featured),
+  ];
 
   return (
     <section id="certifications" className="scroll-mt-8">
       <h2 className="text-2xl font-semibold leading-[1.2] text-foreground mb-6">
         Certifications
       </h2>
-      <div className="flex flex-col gap-3">
-        {featured.map((entry) => (
-          <FeaturedCert key={keyOf(entry)} entry={entry} />
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        {ordered.map((entry) => (
+          <CompactCert
+            key={`${entry.name}-${entry.issuer}-${entry.issuedDate}`}
+            entry={entry}
+          />
         ))}
-        {others.length > 0 && (
-          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-            {others.map((entry) => (
-              <CompactCert key={keyOf(entry)} entry={entry} />
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

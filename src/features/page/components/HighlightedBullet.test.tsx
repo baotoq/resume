@@ -12,19 +12,24 @@ describe("HighlightedBullet", () => {
     expect(screen.getByText(/tail/)).toBeInTheDocument();
   });
 
-  it("wraps *accent* text in a span with text-blue-700 and font-semibold", () => {
+  it("wraps *accent* text in a span with font-semibold and the highlight color", () => {
     render(<HighlightedBullet>foo *emph* bar</HighlightedBullet>);
     const accent = screen.getByText("emph");
     expect(accent.tagName).toBe("SPAN");
-    expect(accent).toHaveClass("text-blue-700");
     expect(accent).toHaveClass("font-semibold");
+    expect(accent).toHaveClass("text-highlight");
   });
 
   it("handles mixed **bold** and *accent* in one line", () => {
     render(<HighlightedBullet>pre **B** mid *I* end</HighlightedBullet>);
-    expect(screen.getByText("B")).toHaveClass("font-semibold");
-    expect(screen.getByText("I")).toHaveClass("text-blue-700");
-    expect(screen.getByText("I")).toHaveClass("font-semibold");
+    expect(screen.getByText("B")).toHaveClass(
+      "font-semibold",
+      "text-highlight",
+    );
+    expect(screen.getByText("I")).toHaveClass(
+      "font-semibold",
+      "text-highlight",
+    );
   });
 
   it("renders empty string as empty fragment", () => {

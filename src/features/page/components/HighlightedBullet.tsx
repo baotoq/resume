@@ -17,7 +17,7 @@ export function HighlightedBullet({ children }: HighlightedBulletProps) {
       segment.length > 4
     ) {
       elements.push(
-        <span key={index} className="font-semibold">
+        <span key={index} className="font-semibold text-highlight">
           {segment.slice(2, -2)}
         </span>,
       );
@@ -27,7 +27,7 @@ export function HighlightedBullet({ children }: HighlightedBulletProps) {
       segment.length > 2
     ) {
       elements.push(
-        <span key={index} className="text-blue-700 font-semibold">
+        <span key={index} className="font-semibold text-highlight">
           {segment.slice(1, -1)}
         </span>,
       );

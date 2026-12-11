@@ -11,10 +11,10 @@ describe("CertificationsSection (data contract)", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("renders featured certifications by full name and the rest by abbreviation, without the issuer text", () => {
+  it("renders each certification by abbreviation, or by name when it has none, without the issuer text", () => {
     render(<CertificationsSection certifications={certifications} />);
     for (const cert of certifications) {
-      const title = cert.featured ? cert.name : (cert.abbrev ?? cert.name);
+      const title = cert.abbrev ?? cert.name;
       expect(
         screen.getByRole("heading", { level: 3, name: title }),
       ).toBeInTheDocument();
