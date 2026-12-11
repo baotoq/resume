@@ -54,7 +54,7 @@ test.describe("sections rendering and accessibility", () => {
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });
 
-  test("Work Experience section renders 4 entries", async ({ page }) => {
+  test("Work Experience section renders 5 entries", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
     await page.goto("/");
@@ -67,7 +67,7 @@ test.describe("sections rendering and accessibility", () => {
       has: page.getByRole("heading", { name: /work experience/i }),
     });
     const articles = workSection.locator("article");
-    await expect(articles).toHaveCount(4);
+    await expect(articles).toHaveCount(5);
 
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });
