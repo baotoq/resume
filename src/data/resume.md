@@ -4,7 +4,7 @@ title: "Senior Software Engineer"
 github: "https://github.com/baotoq"
 linkedin: "https://www.linkedin.com/in/baotoq"
 website: "https://baotoq.dev"
-bio: "*Senior Software Engineer* with *8+ years* building distributed systems across **insurtech**, **e-commerce**, and **SaaS platforms**. Expert in *.NET*, *Golang*, *Kubernetes*, and *GitOps*. Delivered high-throughput, scalable systems and owned the full lifecycle from design to production with a focus on performance and reliability."
+bio: "*Senior Software Engineer* with *8+ years* building *.NET* distributed systems across **insurtech**, **e-commerce**, and **SaaS platforms**. Expert in *Kubernetes* and *GitOps*. Delivered high-throughput, scalable systems and owned the full lifecycle from design to production with a focus on performance and reliability."
 experience:
   - company: "JTL-Software"
     role: "Senior Software Engineer"
