@@ -10,9 +10,9 @@ experience:
     role: "Senior Software Engineer"
     startDate: "2026-09"
     endDate: null
-    description: "*JTL-Software* is a leading German *E-commerce* software company, whose **JTL-Wawi** ERP powers tens of thousands of online merchants across Europe."
+    description: "*JTL-Software* is a leading German *E-commerce* software company, whose **JTL-Wawi** ERP powers 15,000+ online merchants across Europe."
     logo_url: "/jtl_logo.svg"
-    link: "https://www.linkedin.com/company/jtl-software-gmbh"
+    link: "https://www.linkedin.com/company/143905065/"
     tech_stack: [".NET", "Claude", "React", "Cosmos DB", "Redis", "Docker", "Kubernetes", "GitHub", "Azure"]
     bullets:
       - "Building the *Managed ERP* platform on *Azure*, provisioning and operating hosted **JTL-Wawi** instances for merchants."
@@ -105,12 +105,14 @@ certifications:
     issuedDate: "2026-12"
     expiresDate: "2028-12"
     logo_url: "https://images.credly.com/images/9945dfcb-1cca-4529-85e6-db1be3782210/kubernetes-security-specialist-logo2.png"
+    url: "https://www.credly.com/badges/e4f7677d-0258-4ed5-bc97-8fd8b737c15e"
   - name: "KCSA: Kubernetes and Cloud Native Security Associate"
     abbrev: "KCSA"
     issuer: "The Linux Foundation"
     issuedDate: "2026-12"
     expiresDate: "2028-12"
     logo_url: "https://images.credly.com/images/67dd8a95-8876-4051-9cb9-3d97c204f85a/image.png"
+    url: "https://www.credly.com/badges/31a1f7f3-9f7b-4d83-891f-e6859e4c3454"
   - name: "CKA: Certified Kubernetes Administrator"
     abbrev: "CKA"
     issuer: "The Linux Foundation"
