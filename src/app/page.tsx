@@ -2,6 +2,7 @@ import { AnimateIn } from "@/components/animation/AnimateIn";
 import { CertificationsSection } from "@/features/page/CertificationsSection";
 import { EducationSection } from "@/features/page/EducationSection";
 import { Header } from "@/features/page/Header";
+import { SkillsSection } from "@/features/page/SkillsSection";
 import { WorkExperience } from "@/features/page/WorkExperience";
 import { loadResume, toPersonSchema } from "@/lib/resume";
 
@@ -39,6 +40,9 @@ export default function Page() {
         </AnimateIn>
         <AnimateIn delay={0.3}>
           <EducationSection education={resume.education ?? []} />
+        </AnimateIn>
+        <AnimateIn delay={0.4}>
+          <SkillsSection skills={resume.skills} />
         </AnimateIn>
       </div>
     </main>
