@@ -38,6 +38,32 @@ pnpm test:e2e    # playwright e2e (smoke)
 pnpm test:all    # run both unit and e2e tests
 ```
 
+## Coding agents
+
+`AGENTS.md` contains the shared project instructions. The skills kept in this repo live in `.agents/skills/`. Claude Code and VS Code discover those same files through links under `.claude/skills/` and `.github/skills/`.
+
+From the repo root, run `pnpm install`, `pnpm exec playwright install chromium`, and `pnpm dev`. Trust the workspace in the client so it can load the project MCP configuration.
+
+| Client | MCP configuration |
+| --- | --- |
+| Codex | `.codex/config.toml` |
+| Claude Code, Copilot CLI, and Copilot in VS Code | `.mcp.json` |
+
+Ask the agent to look up Playwright MCP's `browser_navigate` with Context7, then open `http://localhost:3000` with Playwright and report the main heading. `pnpm test:e2e` runs the app smoke tests.
+
+If Copilot CLI skips project MCP discovery, start the session with `copilot --additional-mcp-config @.mcp.json`.
+
+These skills come from upstream plugins:
+
+| Plugin | Skills |
+| --- | --- |
+| [`mattpocock-skills@mattpocock`](https://github.com/mattpocock/skills) | `improve-codebase-architecture`, `tdd` |
+| [`ui-ux-pro-max@ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `ui-ux-pro-max` |
+| [`developer-essentials@claude-code-workflows`](https://github.com/wshobson/agents/tree/main/plugins/developer-essentials) | `e2e-testing-patterns` |
+| [`frontend-mobile-development@claude-code-workflows`](https://github.com/wshobson/agents/tree/main/plugins/frontend-mobile-development) | `tailwind-design-system` |
+
+If a plugin is absent after trusting the workspace, install it with `codex plugin add <plugin-id>`, `claude plugin install --scope project <plugin-id>`, or `copilot plugin install <plugin-id>` and start a new session. In VS Code, use **Chat: Install Plugin From Source** with the upstream source in the table. Keep personal Claude plugins and tool permissions in user settings or `.claude/settings.local.json`.
+
 ## Customizing the Resume
 
 ### Editing Content

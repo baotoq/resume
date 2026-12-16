@@ -1,0 +1,30 @@
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.playwright]
+command = "node"
+args = ["node_modules/@playwright/test/cli.js", "mcp", "--headless", "--isolated"]
+
+[marketplaces.mattpocock]
+source_type = "git"
+source = "https://github.com/mattpocock/skills.git"
+
+[marketplaces.ui-ux-pro-max-skill]
+source_type = "git"
+source = "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
+
+[marketplaces.claude-code-workflows]
+source_type = "git"
+source = "https://github.com/wshobson/agents.git"
+
+[plugins."mattpocock-skills@mattpocock"]
+enabled = true
+
+[plugins."ui-ux-pro-max@ui-ux-pro-max-skill"]
+enabled = true
+
+[plugins."developer-essentials@claude-code-workflows"]
+enabled = true
+
+[plugins."frontend-mobile-development@claude-code-workflows"]
+enabled = true

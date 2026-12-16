@@ -10,7 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Always use Context7 when I need library/API documentation, code generation, setup or configuration steps without me having to explicitly ask.
 
+Use the project’s Playwright MCP for interactive browser checks against the running dev server. Use `pnpm test:e2e` for repeatable smoke checks. See the README for client setup and plugin installation.
+
 ## Commands
+
+Only the user may force-push. Finish and verify any requested rebase locally and leave a non-fast-forward remote update to the user.
 
 ```bash
 pnpm dev         # start dev server on http://localhost:3000
@@ -29,7 +33,7 @@ Unit tests are co-located with source as `*.test.ts(x)`. E2E tests live in `e2e/
 
 Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + TypeScript. Single-page resume site.
 
-**Data flow:** `src/data/resume.md` (YAML frontmatter, no body) → parsed in `src/app/page.tsx` via `gray-matter` at request time → typed as `ResumeData` from `src/lib/resume-schema.ts` → passed to components.
+**Data flow:** The static page calls `loadResume()` in `src/lib/resume.ts`. The loader reads the YAML frontmatter in `src/data/resume.md` with `gray-matter`, validates it with `ResumeSchema` from `src/lib/resume-schema.ts`, and returns the resume data and contact details.
 
 **Dates:** resume dates are month-resolution `"YYYY-MM"` strings (`endDate: null` = ongoing). All date formatting/duration logic lives in `src/lib/dates.ts` — don't parse `"YYYY-MM"` anywhere else.
 
