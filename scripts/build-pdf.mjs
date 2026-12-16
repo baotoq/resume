@@ -2,7 +2,7 @@
 //
 // Build-time PDF capture. Assumes `next build` has already produced .next/.
 // Boots `next start` on port 4321, opens it in headless Chromium with
-// print mode (via beforeprint) + reducedMotion emulation, writes A4 and Letter PDFs to public/,
+// print mode (via beforeprint) + reducedMotion emulation, writes the A4 PDF to public/,
 // validates each output (magic-byte + min size), and tears the server down.
 
 import { spawn } from "node:child_process";
@@ -53,7 +53,15 @@ try {
     );
   }
 
-  const browser = await chromium.launch();
+  const bundled =
+    process.env.VERCEL && process.platform === "linux"
+      ? (await import("@sparticuz/chromium")).default
+      : null;
+  const browser = await chromium.launch(
+    bundled
+      ? { args: bundled.args, executablePath: await bundled.executablePath() }
+      : {},
+  );
   const context = await browser.newContext({
     viewport: { width: 900, height: 1200 },
     reducedMotion: "reduce",

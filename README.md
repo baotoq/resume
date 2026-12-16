@@ -15,7 +15,7 @@ A single-page, statically generated resume site built with modern web technologi
 The content of the resume is completely decoupled from the UI components.
 - **Resume Data:** The primary data source is `src/data/resume.md`. It uses YAML frontmatter (parsed via `gray-matter`) to populate the site's content at request/build time. 
 - **Type Safety:** The parsed data is validated and typed against a Zod schema (`src/lib/resume-schema.ts`) and injected into the page as `ResumeData`.
-- **Environment Variables:** Sensitive contact information (`EMAIL` and `PHONE`) are injected via environment variables (`.env.local`) rather than hardcoded in the repository.
+- **Environment Variables:** Set `EMAIL` and `PHONE` in Vercel for deployments and in `.env.local` for local builds. These values are public on the page and in the downloaded PDF. CI uses sample contact details.
 
 ## Commands
 
@@ -81,8 +81,15 @@ To update job experience, education, or bio, modify the YAML frontmatter inside 
 
 ## PDF Generation
 
-The project includes a print-optimized stylesheet. You can generate a pixel-perfect PDF version of the resume by running:
+Vercel runs the build command in `vercel.json` on each deployment. After Next.js builds the site, Playwright uses bundled Chromium on Vercel Linux to print the production page to `public/to-quoc-bao-resume.pdf`. The file is ignored by Git and served at `/to-quoc-bao-resume.pdf`.
+
+To generate the download locally after a fresh checkout or a content change, run the following with Playwright Chromium installed.
+
 ```bash
+pnpm build
 pnpm build:pdf
 ```
-This uses Playwright under the hood to render the page and export it, outputting the file to the `public/` directory so it can be hosted and downloaded by visitors directly from the web interface.
+
+### Monthly refresh
+
+Create a [Vercel Deploy Hook](https://vercel.com/docs/deploy-hooks) for `master` and save its URL as the GitHub Actions repository secret `VERCEL_DEPLOY_HOOK`. Keep the URL private. On the first day of each month at 03:00 UTC, GitHub Actions calls the hook to refresh ongoing job durations on the site and in the PDF. Without the secret, the scheduled job fails. Regular Git deployments work independently.

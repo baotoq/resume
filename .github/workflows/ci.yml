@@ -2,8 +2,6 @@ name: ci
 on:
   push:
     branches: ["master"]
-    paths-ignore:
-      - "public/*.pdf"
   pull_request:
     branches: ["master"]
   schedule:
@@ -16,10 +14,11 @@ concurrency:
 
 jobs:
   ci:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Run inside Playwright's official image: Chromium (used by both the e2e
-    # suite and build:pdf) is preinstalled, so CI never downloads it from
+    # Run inside Playwright's official image: Chromium for E2E
+    # is preinstalled, so CI never downloads it from
     # cdn.playwright.dev. That download has no idle timeout and stalls on GitHub
     # runners, repeatedly hanging the job until the timeout fired.
     # The tag MUST stay pinned to the @playwright/test version in package.json
@@ -29,10 +28,10 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --user 1001
     permissions:
-      contents: write
+      contents: read
     env:
-      EMAIL: ${{ secrets.EMAIL }}
-      PHONE: ${{ secrets.PHONE }}
+      EMAIL: resume@example.com
+      PHONE: "1234567890"
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -60,34 +59,15 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
-      - name: Detect PDF source changes
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        id: pdf-changes
-        uses: dorny/paths-filter@v4
-        with:
-          filters: |
-            sources:
-              - 'src/**'
-              - 'public/fonts/**'
-              - 'next.config.ts'
-              - 'package.json'
-              - 'pnpm-lock.yaml'
-      - name: Build PDFs
-        if: |
-          github.ref == 'refs/heads/master'
-          && (github.event_name != 'push' || steps.pdf-changes.outputs.sources == 'true')
-        run: pnpm run build:pdf
-      - name: Commit regenerated PDFs
-        if: |
-          github.ref == 'refs/heads/master'
-          && (github.event_name != 'push' || steps.pdf-changes.outputs.sources == 'true')
+
+  refresh-resume:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Trigger monthly Vercel rebuild
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/*.pdf
-          if git diff --staged --quiet; then
-            echo "No PDF changes to commit"
-          else
-            git commit -m "chore: regenerate resume PDFs"
-            git push
-          fi
+          : "${DEPLOY_HOOK:?Set VERCEL_DEPLOY_HOOK for the master branch}"
+          curl --fail --silent --show-error --max-time 30 --request POST "$DEPLOY_HOOK"
