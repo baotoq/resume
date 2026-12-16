@@ -1,33 +1,32 @@
 "use client";
 
-import { domAnimation, LazyMotion, MotionConfig, m } from "framer-motion";
 import type { ReactNode } from "react";
-import { usePrintMode } from "@/lib/print-mode";
 
 interface AnimateInProps {
   children: ReactNode;
   delay?: number;
 }
 
+function observeEntry(section: HTMLDivElement | null) {
+  if (!section) return;
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      section.dataset.entered = "";
+      observer.disconnect();
+    }
+  });
+  observer.observe(section);
+  return () => observer.disconnect();
+}
+
 export function AnimateIn({ children, delay = 0 }: AnimateInProps) {
-  const isPrint = usePrintMode();
-
-  if (isPrint) {
-    return <div suppressHydrationWarning>{children}</div>;
-  }
-
   return (
-    <LazyMotion features={domAnimation}>
-      <MotionConfig reducedMotion="user">
-        <m.div
-          initial={{ y: 16 }}
-          whileInView={{ y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay }}
-        >
-          {children}
-        </m.div>
-      </MotionConfig>
-    </LazyMotion>
+    <div
+      ref={observeEntry}
+      className="resume-section"
+      style={{ transitionDelay: `${delay}s` }}
+    >
+      {children}
+    </div>
   );
 }

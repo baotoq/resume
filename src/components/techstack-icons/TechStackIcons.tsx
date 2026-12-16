@@ -1,4 +1,3 @@
-import { ClaudeCode } from "@lobehub/icons";
 import Amazonwebservice from "react-devicons/amazonwebservices/original-wordmark";
 import Cosmosdb from "react-devicons/cosmosdb/original";
 import Docker from "react-devicons/docker/original-wordmark";
@@ -24,13 +23,14 @@ import { Badge } from "@/components/ui/badge";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { AzureIcon } from "./AzureIcon";
+import { ClaudeCodeIcon } from "./ClaudeCodeIcon";
 import { DapperIcon } from "./DapperIcon";
 import { DaprIcon } from "./DaprIcon";
 import { EFCoreIcon } from "./EFCoreIcon";
 import { ELKIcon } from "./ELKIcon";
 import { FluxCDIcon } from "./FluxCDIcon";
 import { GrpcIcon } from "./GrpcIcon";
-import { resolveSize, type SizedIconProps } from "./icon-props";
+import type { SizedIconProps } from "./icon-props";
 import { OdooIcon } from "./OdooIcon";
 import { TooltipWrapper } from "./TooltipWrapper";
 
@@ -45,14 +45,6 @@ const REACT_BLUE = "#0380A2";
 
 function ReactCombinedIcon({ size }: SizedIconProps) {
   return <ReactIcon size={size} color={REACT_BLUE} />;
-}
-
-function ClaudeCombinedIcon({ size }: SizedIconProps) {
-  return (
-    <span data-claude-combine className="inline-flex items-center">
-      <ClaudeCode.Combine size={resolveSize(size)} type={"color"} />
-    </span>
-  );
 }
 
 const TECH_ICON_MAP: Record<string, IconComponent> = {
@@ -84,7 +76,7 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   fluxcd: FluxCDIcon,
   grpc: GrpcIcon,
   odoo: OdooIcon,
-  claude: ClaudeCombinedIcon,
+  claude: ClaudeCodeIcon,
   "cosmos db": Cosmosdb,
 };
 

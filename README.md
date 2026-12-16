@@ -7,7 +7,7 @@ A single-page, statically generated resume site built with modern web technologi
 - **UI Library:** React 19
 - **Styling:** Tailwind CSS 4 + shadcn/ui
 - **Language:** TypeScript
-- **Animations:** Framer Motion
+- **Animations:** CSS transitions and IntersectionObserver
 - **Testing:** Vitest (Unit) + Playwright (E2E)
 
 ## Architecture & Data Flow

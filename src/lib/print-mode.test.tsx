@@ -1,14 +1,6 @@
-import { act, render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import {
-  PRINT_MODE_ATTRIBUTE,
-  PrintModeListener,
-  usePrintMode,
-} from "./print-mode";
-
-function PrintModeProbe() {
-  return <span>{usePrintMode() ? "print" : "screen"}</span>;
-}
+import { PRINT_MODE_ATTRIBUTE, PrintModeListener } from "./print-mode";
 
 afterEach(() => {
   document.documentElement.removeAttribute(PRINT_MODE_ATTRIBUTE);
@@ -44,34 +36,5 @@ describe("PrintModeListener", () => {
     expect(document.documentElement.hasAttribute(PRINT_MODE_ATTRIBUTE)).toBe(
       false,
     );
-  });
-});
-
-describe("usePrintMode", () => {
-  it("re-renders when print mode is entered and left", async () => {
-    // Arrange
-    render(
-      <>
-        <PrintModeListener />
-        <PrintModeProbe />
-      </>,
-    );
-    expect(screen.getByText("screen")).toBeInTheDocument();
-
-    // Act
-    await act(async () => {
-      window.dispatchEvent(new Event("beforeprint"));
-    });
-
-    // Assert
-    expect(screen.getByText("print")).toBeInTheDocument();
-
-    // Act
-    await act(async () => {
-      window.dispatchEvent(new Event("afterprint"));
-    });
-
-    // Assert
-    expect(screen.getByText("screen")).toBeInTheDocument();
   });
 });

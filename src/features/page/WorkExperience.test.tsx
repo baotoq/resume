@@ -5,12 +5,6 @@ import { loadResume } from "@/lib/resume";
 import type { ExperienceEntry } from "@/lib/resume-schema";
 import { WorkExperience } from "./WorkExperience";
 
-// ClaudeCode.Combine reaches for browser internals jsdom lacks; the icon
-// itself isn't under test here.
-vi.mock("@lobehub/icons", () => ({
-  ClaudeCode: { Combine: () => null },
-}));
-
 const { experience } = loadResume().resume;
 
 describe("WorkExperience (data contract)", () => {

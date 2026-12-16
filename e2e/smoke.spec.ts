@@ -11,11 +11,39 @@ test.describe("resume without JavaScript", () => {
       const heading = page.getByRole("heading", { name });
       await expect(heading).toBeVisible();
       await expect(sections.filter({ has: heading })).toHaveCSS("opacity", "1");
+      await expect(sections.filter({ has: heading })).toHaveCSS(
+        "transform",
+        "none",
+      );
     }
   });
 });
 
 test.describe("resume page smoke", () => {
+  test("sections settle on first entry and stay in place after scrolling away", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    const last = page.locator(".resume-section").last();
+    await expect(last).toHaveCSS("transition-duration", "0.5s");
+    await expect(last).toHaveCSS("transition-delay", "0.4s");
+    await expect(last).not.toHaveCSS("transform", "none");
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toHaveCSS("transform", "none");
+    await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
+    await expect(last).not.toBeInViewport();
+    await expect(last).toHaveAttribute("data-entered", "");
+  });
+
+  test("reduced motion keeps offscreen sections in place", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const last = page.locator(".resume-section").last();
+    await expect(last).toHaveCSS("transition-duration", "0s");
+    await expect(last).toHaveCSS("transform", "none");
+  });
+
   test("renders with no console errors and shows all major sections", async ({
     page,
   }) => {

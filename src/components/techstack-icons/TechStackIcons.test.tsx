@@ -1,11 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { loadResume } from "@/lib/resume";
 import { TechStackIcons } from "./TechStackIcons";
-
-vi.mock("@lobehub/icons", () => ({
-  ClaudeCode: { Combine: () => null },
-}));
 
 describe("TechStackIcons", () => {
   it("returns null when stack is undefined", () => {
@@ -21,6 +17,13 @@ describe("TechStackIcons", () => {
   it("renders an SVG icon for a known tech (exact lowercase)", () => {
     const { container } = render(<TechStackIcons stack={["react"]} />);
     expect(container.querySelector("svg")).not.toBeNull();
+  });
+
+  it("renders the Claude Code logo with an accessible name", () => {
+    render(<TechStackIcons stack={["Claude"]} />);
+    expect(
+      screen.getByRole("img", { name: "Claude Code" }),
+    ).toBeInTheDocument();
   });
 
   it("normalizes whitespace and case for the lookup (React, REACT, ' react ')", () => {

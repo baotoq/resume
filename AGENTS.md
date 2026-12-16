@@ -49,7 +49,7 @@ Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + TypeScript. Single-page re
 
 **Bullet formatting:** Supports `**bold**` and `*italic*` markdown inline — rendered via `HighlightedBullet` component.
 
-**Animations:** Wrap sections in `<AnimateIn delay={n}>` (framer-motion). Delay is in seconds; stagger by 0.1 between sections.
+**Animations:** Wrap sections in `<AnimateIn delay={n}>` (CSS transitions and IntersectionObserver). Delay is in seconds; stagger by 0.1 between sections.
 
 ## Behavioral Guidelines
 
@@ -111,3 +111,11 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
