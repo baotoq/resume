@@ -89,7 +89,3 @@ To generate the download locally after a fresh checkout or a content change, run
 pnpm build
 pnpm build:pdf
 ```
-
-### Monthly refresh
-
-Create a [Vercel Deploy Hook](https://vercel.com/docs/deploy-hooks) for `master` and save its URL as the GitHub Actions repository secret `VERCEL_DEPLOY_HOOK`. Keep the URL private. On the first day of each month at 03:00 UTC, GitHub Actions calls the hook to refresh ongoing job durations on the site and in the PDF. Without the secret, the scheduled job fails. Regular Git deployments work independently.
