@@ -32,7 +32,8 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                 <dt className="text-sm font-semibold text-foreground sm:w-44 sm:shrink-0 sm:pt-0.5">
                   {category}
                 </dt>
-                <dd className="flex flex-wrap gap-1.5">
+                <dd className="hidden print:block text-base">{list}</dd>
+                <dd className="flex flex-wrap gap-1.5 print:hidden">
                   {splitSkills(list).map((skill) => (
                     <Badge
                       key={skill}

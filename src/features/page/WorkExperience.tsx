@@ -87,24 +87,29 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                   <CardContent>
                     <div className="flex flex-col gap-2">
                       <div className="flex items-start gap-3">
-                        <div className="flex flex-1 gap-3 flex-row items-start justify-between">
+                        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                           <div className="min-w-0">
                             <h3 className="font-bold text-primary text-lg">
-                              <LogoImage
-                                company={entry.company}
-                                link={entry.link}
-                                logoUrl={entry.logo_url}
-                              />
+                              <span className="hidden print:inline">
+                                {entry.company}
+                              </span>
+                              <span className="company-logo">
+                                <LogoImage
+                                  company={entry.company}
+                                  link={entry.link}
+                                  logoUrl={entry.logo_url}
+                                />
+                              </span>
                             </h3>
                             <p className="text-lg font-bold text-foreground text-balance">
                               {entry.role}
                             </p>
                           </div>
-                          <div className="flex flex-col items-end gap-1 shrink-0">
+                          <div className="flex flex-wrap items-center justify-between gap-1 sm:shrink-0 sm:flex-col sm:items-end">
                             <span className="text-sm font-extrabold text-muted-foreground tabular">
                               {formatDateRange(entry.startDate, entry.endDate)}
                             </span>
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-1.5 print:hidden">
                               {isCurrent && (
                                 <Badge variant="accent">Current</Badge>
                               )}
@@ -119,9 +124,9 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                         </div>
                       </div>
                       {entry.description && (
-                        <div className="flex items-start gap-2.5 text-sm text-zinc-600 leading-relaxed">
+                        <div className="flex items-start gap-2.5 text-sm text-foreground/80 leading-relaxed">
                           <svg
-                            className="w-4 h-4 text-zinc-400 mt-[3px] shrink-0"
+                            className="w-4 h-4 text-zinc-400 print:hidden mt-[3px] shrink-0"
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -154,8 +159,14 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                         </ul>
                         <ExperienceImageGallery images={entry.images ?? []} />
                       </CollapsibleDetails>
+                      {entry.tech_stack?.length ? (
+                        <p className="hidden print:block text-sm">
+                          <strong>Technologies: </strong>
+                          {entry.tech_stack.join(", ")}
+                        </p>
+                      ) : null}
                       <TechStackIcons
-                        className="pt-2 justify-center"
+                        className="pt-2 justify-center print:hidden"
                         stack={entry.tech_stack}
                       />
                     </div>

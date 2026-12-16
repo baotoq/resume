@@ -23,19 +23,19 @@ export function ExperienceImageGallery({
 
   return (
     <>
-      <div className="flex gap-4" data-pdf-hidden>
+      <div className="flex gap-2 sm:gap-4" data-pdf-hidden>
         {images.map((src, index) => (
           <button
             key={src}
             type="button"
             onClick={() => openLightbox(index)}
-            className="relative flex-1 rounded-md border border-border bg-muted cursor-zoom-in aspect-video min-w-0"
+            className="relative flex-1 rounded-md border border-border bg-muted cursor-zoom-in aspect-video min-h-11 min-w-0"
           >
             <Image
               src={src}
               alt={`Project screenshot ${index + 1}`}
               fill
-              className="object-cover transition-transform duration-300 hover:scale-[1.1] rounded-md"
+              className="object-cover transition-transform duration-300 motion-safe:hover:scale-[1.1] rounded-md"
               sizes="(max-width: 768px) 33vw, 300px"
             />
           </button>

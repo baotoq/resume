@@ -13,6 +13,16 @@ const scriptSrc = [
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  async rewrites() {
+    return process.env.LOCAL_GITHUB_STATS === "1"
+      ? [
+          {
+            source: "/api/github",
+            destination: "http://127.0.0.1:4322/api/github",
+          },
+        ]
+      : [];
+  },
   images: {
     unoptimized: isDev,
   },

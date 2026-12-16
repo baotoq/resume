@@ -8,30 +8,93 @@
 @custom-variant print (&:where([data-print], [data-print] *));
 
 :root {
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.21 0.006 286);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.006 286);
+  color-scheme: light dark;
+  --background: light-dark(oklch(0.985 0 0), #101419);
+  --foreground: light-dark(oklch(0.21 0.006 286), #edf2f7);
+  --card: light-dark(oklch(1 0 0), #191f26);
+  --card-foreground: light-dark(oklch(0.21 0.006 286), #edf2f7);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.006 286);
-  --primary: oklch(0.511 0.096 186.391);
-  --primary-foreground: oklch(1 0 0);
+  --primary: light-dark(oklch(0.511 0.096 186.391), #5eead4);
+  --primary-foreground: light-dark(oklch(1 0 0), #101419);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted: light-dark(oklch(0.97 0 0), #242e38);
+  --muted-foreground: light-dark(oklch(0.556 0 0), #b2becd);
+  --accent: light-dark(oklch(0.97 0 0), #283540);
+  --accent-foreground: light-dark(oklch(0.205 0 0), #f5f7fa);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
+  --border: light-dark(oklch(0.922 0 0), #394452);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
   --color-accent-start: #14b8a6;
   --color-accent-end: #10b981;
-  --color-accent-strong-start: #0f766e;
-  --color-accent-strong-end: #047857;
-  --highlight: #1e40af;
+  --color-accent-strong-start: light-dark(#0f766e, #5eead4);
+  --color-accent-strong-end: light-dark(#047857, #6ee7b7);
+  --highlight: light-dark(#1e40af, #93c5fd);
+}
+
+html[data-theme="light"],
+html[data-print] {
+  color-scheme: light;
+}
+html[data-theme="dark"]:not([data-print]) {
+  color-scheme: dark;
+}
+[data-variant="accent"] {
+  color: light-dark(white, #10231f);
+}
+.company-logo,
+[data-tech-stack] {
+  background: light-dark(transparent, #f4f7fa);
+  color: #18181b;
+  border-radius: 0.625rem;
+  width: fit-content;
+  max-width: 100%;
+}
+.company-logo {
+  padding-inline: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+[data-tech-stack] {
+  align-self: center;
+  padding: 0.5rem;
+}
+@media screen and (width < 40rem) {
+  [data-slot="card-content"] {
+    padding-inline: 1rem;
+  }
+  html:not([data-print]) .contacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contacts :is(button, [href^="tel:"]) {
+    grid-column: 1 / -1;
+  }
+  .contacts [data-variant="pill"],
+  summary {
+    min-height: 44px;
+  }
+  .contacts [data-variant="pill"] {
+    padding-inline: 0.25rem;
+  }
+  [data-tech-stack] svg {
+    max-height: 34px;
+    width: auto;
+  }
+  [data-tech-stack] {
+    gap: 0.625rem;
+  }
+  main h2 {
+    margin-bottom: 1rem;
+  }
+}
+@media (scripting: none) {
+  .theme-picker {
+    display: none;
+  }
 }
 
 @theme inline {
@@ -253,6 +316,13 @@ body {
 [data-print] [data-pdf-hidden] {
   display: none;
 }
+/* Keep Chromium's PDF text stream in DOM order, including headings and bullets. */
+[data-print] main :is(.relative, [data-slot="card"]) {
+  position: static;
+}
+[data-print] .company-logo {
+  display: none;
+}
 [data-print] article {
   break-inside: avoid;
   page-break-inside: avoid;
@@ -265,7 +335,7 @@ body {
   display: none !important;
 }
 html[data-print] {
-  font-size: 10px;
+  font-size: 11.5px;
 }
 html[data-print],
 [data-print] body,
@@ -273,16 +343,16 @@ html[data-print],
   background: #ffffff !important;
 }
 [data-print] main {
+  padding-inline: 0;
   padding-top: 0.25rem !important;
   padding-bottom: 0.25rem !important;
 }
 [data-print] main > div {
-  gap: 0.5rem !important;
-  max-width: 64rem;
+  gap: 1rem !important;
+  max-width: none;
 }
 [data-print] [data-slot="card"] {
-  padding-top: 0.85rem !important;
-  padding-bottom: 0.85rem !important;
+  padding-block: 0.7rem !important;
   gap: 0.5rem !important;
   border: 1px solid
     color-mix(
@@ -291,11 +361,6 @@ html[data-print],
       transparent
     ) !important;
   box-shadow: none !important;
-}
-[data-print] article h3 svg,
-[data-print] article h3 img {
-  width: 90px !important;
-  height: auto !important;
 }
 [data-print] section h2 {
   margin-bottom: 0.35rem !important;
@@ -306,21 +371,79 @@ html[data-print],
 [data-print] li {
   line-height: 1.35 !important;
 }
-[data-print] [data-tech-stack] svg {
-  width: 24px !important;
-  height: 24px !important;
-}
-[data-print] [data-tech-stack] svg.claude-code {
-  height: 26px !important;
-  width: auto !important;
-}
 [data-print] [data-timeline] {
   display: none !important;
 }
 [data-print] [data-timeline-wrap] {
   padding-left: 0 !important;
 }
+[data-print] article li {
+  list-style: disc;
+  margin-left: 1.25rem;
+  padding-left: 0;
+}
+[data-print] article li::before {
+  display: none;
+}
 [data-print] details::details-content {
   content-visibility: visible;
   display: contents;
+}
+
+:root {
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  --duration-move: 400ms;
+}
+@keyframes fade {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) ease-in-out both slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) ease-in-out both slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) ease-in-out both slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) ease-in-out both slide;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

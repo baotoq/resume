@@ -6,8 +6,8 @@ A single-page, statically generated resume site built with modern web technologi
 - **Framework:** Next.js 16 (App Router)
 - **UI Library:** React 19
 - **Styling:** Tailwind CSS 4 + shadcn/ui
-- **Language:** TypeScript
-- **Animations:** CSS transitions and IntersectionObserver
+- **Languages:** TypeScript and Go
+- **Animations:** CSS transitions, IntersectionObserver and React View Transitions
 - **Testing:** Vitest (Unit) + Playwright (E2E)
 
 ## Architecture & Data Flow
@@ -79,7 +79,16 @@ To update job experience, education, or bio, modify the YAML frontmatter inside 
 2. Add a new component in `src/components/company-logos/` or reference the URL directly in the YAML `logo_url` field (such as in Education entries).
 3. If using an SVG component, register it in the `COMPANY_LOGO_MAP` inside `src/components/company-logos/LogoImage.tsx` (the key must exactly match the `company` string from your resume data). If it's not registered, the component will fall back to using a standard `<img src={logo_url} />`.
 
+## GitHub activity
+
+Vercel serves `api/github.go` at `/api/github`. It fetches public repositories and followers for `baotoq` and counts stars on non-fork repositories. The response can be cached at the edge for one hour. If GitHub is unavailable the profile link still works.
+
+For local stats, start `go run ./cmd/resume-stats` with Go 1.24 or newer, then run `LOCAL_GITHUB_STATS=1 pnpm dev` in another terminal. Plain `pnpm dev` runs without the stats card or Go. Run `go test ./...` to test the API without contacting GitHub.
+
 ## PDF Generation
+
+The light print layout uses employer names, technologies, contact URLs and certifications as text in reading order. Theme controls, gallery images and live stats stay on screen.
+
 
 Vercel runs the build command in `vercel.json` on each deployment. After Next.js builds the site, Playwright uses bundled Chromium on Vercel Linux to print the production page to `public/to-quoc-bao-resume.pdf`. The file is ignored by Git and served at `/to-quoc-bao-resume.pdf`.
 

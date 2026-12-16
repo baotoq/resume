@@ -55,3 +55,28 @@ test.describe("print mode visual state", () => {
     }
   });
 });
+
+test("dark mode prints light with employer names and readable technology lists", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await page.getByLabel("Color theme").selectOption("dark");
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(page.getByLabel("Color theme")).toBeHidden();
+  const jobs = page.locator("[data-timeline-wrap] article");
+  for (const job of await jobs.all()) {
+    await expect(job.locator("h3")).not.toHaveText("");
+    await expect(job.locator(".company-logo")).toBeHidden();
+    await expect(
+      job.locator("p").filter({ hasText: /^Technologies:/ }),
+    ).toBeVisible();
+  }
+  await expect(page.locator("header")).toContainText(
+    "https://github.com/baotoq",
+  );
+  await expect(page.locator("[data-github-stats]")).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+});

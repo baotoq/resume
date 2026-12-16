@@ -1,5 +1,6 @@
 import { AnimateIn } from "@/components/animation/AnimateIn";
 import { CertificationsSection } from "@/features/page/CertificationsSection";
+import { GitHubStats } from "@/features/page/components/GitHubStats";
 import { EducationSection } from "@/features/page/EducationSection";
 import { Header } from "@/features/page/Header";
 import { SkillsSection } from "@/features/page/SkillsSection";
@@ -15,7 +16,7 @@ export default function Page() {
   return (
     <main
       id="main"
-      className="page-grain min-h-screen bg-zinc-50 py-12 px-4 sm:px-8"
+      className="page-grain min-h-screen bg-background py-5 px-3 sm:py-12 sm:px-8"
     >
       <a
         href="#main"
@@ -44,6 +45,13 @@ export default function Page() {
         <AnimateIn delay={0.4}>
           <SkillsSection skills={resume.skills} />
         </AnimateIn>
+        {(process.env.VERCEL || process.env.LOCAL_GITHUB_STATS === "1") && (
+          <div data-pdf-hidden>
+            <AnimateIn delay={0.5}>
+              <GitHubStats github={resume.github} />
+            </AnimateIn>
+          </div>
+        )}
       </div>
     </main>
   );

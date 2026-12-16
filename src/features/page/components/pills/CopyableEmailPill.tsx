@@ -23,12 +23,12 @@ export function CopyableEmailPill({ email }: CopyableEmailPillProps) {
           variant="pill"
           onClick={() => copy(email)}
           aria-label={copied ? "Email copied" : "Copy email to clipboard"}
-          className="cursor-pointer"
+          className="max-w-full cursor-pointer"
         >
           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="relative inline-grid">
+          <span className="relative inline-grid min-w-0">
             <span
-              className="invisible col-start-1 row-start-1"
+              className="invisible truncate col-start-1 row-start-1"
               aria-hidden="true"
             >
               {email}

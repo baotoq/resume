@@ -23,17 +23,17 @@ export function EducationSection({ education }: EducationSectionProps) {
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-3">
                     {entry.logo_url && (
-                      <div className="shrink-0">
+                      <div className="shrink-0 print:hidden">
                         <Image
                           src={entry.logo_url}
                           alt={entry.institution}
                           width={80}
                           height={80}
-                          className="rounded-md w-[60px] h-[60px] print:w-[45px] print:h-[45px] object-contain"
+                          className="rounded-md size-11 sm:size-[60px] object-contain"
                         />
                       </div>
                     )}
-                    <div className="flex flex-1 gap-3 flex-row items-center justify-between min-w-0">
+                    <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3 min-w-0">
                       <div className="min-w-0">
                         <h3 className="font-bold text-primary text-lg text-balance">
                           {entry.institution}
@@ -42,7 +42,7 @@ export function EducationSection({ education }: EducationSectionProps) {
                           {entry.degree}
                         </p>
                       </div>
-                      <div className="flex flex-col items-end gap-1 shrink-0">
+                      <div className="flex flex-col sm:items-end gap-1 shrink-0">
                         <span className="text-sm font-extrabold text-muted-foreground tabular">
                           {formatDateRange(entry.startDate, entry.endDate, {
                             precision: "year",

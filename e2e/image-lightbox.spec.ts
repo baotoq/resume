@@ -190,3 +190,29 @@ test.describe("image lightbox", () => {
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });
 });
+
+test("arrow keys slide photos in opposite directions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Project screenshot 1" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.evaluate(() => {
+    document.addEventListener("animationstart", (event) => {
+      if (
+        event.animationName === "slide" &&
+        event.pseudoElement.startsWith("::view-transition-new")
+      ) {
+        document.body.dataset.slide = getComputedStyle(
+          document.documentElement,
+          event.pseudoElement,
+        )
+          .getPropertyValue("--slide-offset")
+          .trim();
+      }
+    });
+  });
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("body")).toHaveAttribute("data-slide", "60px");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator("body")).toHaveAttribute("data-slide", "-60px");
+});

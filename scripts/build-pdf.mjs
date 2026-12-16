@@ -1,63 +1,25 @@
-// scripts/build-pdf.mjs
-//
-// Build-time PDF capture. Assumes `next build` has already produced .next/.
-// Boots `next start` on port 4321, opens it in headless Chromium with
-// print mode (via beforeprint) + reducedMotion emulation, writes the A4 PDF to public/,
-// validates each output (magic-byte + min size), and tears the server down.
-
-import { spawn } from "node:child_process";
+// Print the production build on a private, OS-assigned port for each run.
+import { once } from "node:events";
 import { readFileSync, statSync } from "node:fs";
-import { setTimeout as sleep } from "node:timers/promises";
+import { createServer } from "node:http";
 import { chromium } from "@playwright/test";
+import next from "next";
 import { PRINT_MODE_ATTRIBUTE } from "../src/lib/print-mode.ts";
 
-const PORT = 4321;
-const BASE = `http://localhost:${PORT}`;
-const BOOT_TRIES = 60;
-const BOOT_DELAY_MS = 500;
-
-const server = spawn("pnpm", ["exec", "next", "start", "-p", String(PORT)], {
-  stdio: ["ignore", "inherit", "inherit"],
-  env: process.env,
-});
-
-let serverExited = false;
-let serverExitCode = null;
-server.on("exit", (code) => {
-  serverExited = true;
-  serverExitCode = code;
-});
-
+const app = next({ dev: false });
+await app.prepare();
+const server = createServer(app.getRequestHandler());
+let browser;
 try {
-  let ready = false;
-  for (let i = 0; i < BOOT_TRIES; i++) {
-    if (serverExited) {
-      throw new Error(
-        `next start exited prematurely with code ${serverExitCode} (port ${PORT} already in use?)`,
-      );
-    }
-    try {
-      const r = await fetch(BASE);
-      if (r.ok) {
-        ready = true;
-        break;
-      }
-    } catch {
-      /* not up yet */
-    }
-    await sleep(BOOT_DELAY_MS);
-  }
-  if (!ready) {
-    throw new Error(
-      `next start did not become ready at ${BASE} within ${(BOOT_TRIES * BOOT_DELAY_MS) / 1000}s`,
-    );
-  }
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const base = `http://127.0.0.1:${server.address().port}`;
 
   const bundled =
     process.env.VERCEL && process.platform === "linux"
       ? (await import("@sparticuz/chromium")).default
       : null;
-  const browser = await chromium.launch(
+  browser = await chromium.launch(
     bundled
       ? { args: bundled.args, executablePath: await bundled.executablePath() }
       : {},
@@ -68,7 +30,7 @@ try {
   });
   const page = await context.newPage();
 
-  await page.goto(BASE, { waitUntil: "networkidle" });
+  await page.goto(base, { waitUntil: "networkidle" });
   await page.waitForFunction((attribute) => {
     window.dispatchEvent(new Event("beforeprint"));
     return document.documentElement.hasAttribute(attribute);
@@ -93,8 +55,8 @@ try {
     }
     console.log(`✓ ${t.path} (${statSync(t.path).size} bytes)`);
   }
-
-  await browser.close();
 } finally {
-  server.kill("SIGTERM");
+  server.close();
+  await browser?.close();
+  await app.close();
 }

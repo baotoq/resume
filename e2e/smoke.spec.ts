@@ -25,7 +25,7 @@ test.describe("resume page smoke", () => {
   }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
-    const last = page.locator(".resume-section").last();
+    const last = page.locator("main > div > .resume-section").last();
     await expect(last).toHaveCSS("transition-duration", "0.5s");
     await expect(last).toHaveCSS("transition-delay", "0.4s");
     await expect(last).not.toHaveCSS("transform", "none");
@@ -39,7 +39,7 @@ test.describe("resume page smoke", () => {
   test("reduced motion keeps offscreen sections in place", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-    const last = page.locator(".resume-section").last();
+    const last = page.locator("main > div > .resume-section").last();
     await expect(last).toHaveCSS("transition-duration", "0s");
     await expect(last).toHaveCSS("transform", "none");
   });

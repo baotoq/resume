@@ -71,8 +71,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${lato.variable} ${robotoMono.variable} h-full antialiased`}
     >
+      <head>
+        <script id="theme">{`try {
+          const theme = localStorage.getItem("theme");
+          if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+        } catch {}`}</script>
+      </head>
       <body className="min-h-full flex flex-col">
         <PrintModeListener />
         {children}

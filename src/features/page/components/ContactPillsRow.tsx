@@ -55,7 +55,7 @@ export function ContactPillsRow({
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="contacts flex flex-wrap items-center gap-2 print:hidden">
         {email && <CopyableEmailPill email={email} />}
         {pills.map((link) => {
           const external = link.href.startsWith("http");

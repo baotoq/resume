@@ -72,14 +72,14 @@ test.describe("sections rendering and accessibility", () => {
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });
 
-  test("CoverGo entry shows Current badge", async ({ page }) => {
+  test("only the ongoing role shows the Current badge", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
     await page.goto("/");
 
-    const currentBadge = page.getByText("Current");
-    await expect(currentBadge).toBeVisible();
-    await expect(currentBadge).toHaveCount(1);
+    const ongoing = page.getByRole("article").filter({ hasText: /– Present/ });
+    await expect(ongoing.getByText("Current", { exact: true })).toBeVisible();
+    await expect(page.getByText("Current", { exact: true })).toHaveCount(1);
 
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });

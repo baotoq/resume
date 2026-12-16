@@ -37,7 +37,7 @@ export function LogoImage({ link, logoUrl, company }: LogoImageProps) {
     );
   }
   return (
-    <div className="flex items-center h-12">
+    <span className="flex items-center h-12">
       <a
         className={logoAnchorClass}
         target="_blank"
@@ -47,6 +47,6 @@ export function LogoImage({ link, logoUrl, company }: LogoImageProps) {
       >
         <img src={logoUrl} alt={company} width={150} loading="lazy" />
       </a>
-    </div>
+    </span>
   );
 }

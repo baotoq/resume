@@ -17,7 +17,9 @@ experience:
     bullets:
       - "Building **Managed ERP**, an Azure cloud service that hosts JTL-Wawi for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
       - "Re-architected the job engine on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps automatically and rolls back cleanly, so failed setups no longer need manual cleanup."
-      - "Built the **provisioning agent**, a .NET Windows service on each merchant's VM that installs and updates JTL-Wawi, keeps itself up to date, and reports its health back to the platform."
+      - "Built the **provisioning agent**, a .NET Windows service on each merchant's VM that installs and updates JTL-Wawi, keeps itself up to date, and reports its health back to the platform. Added a migration path from older MSI installs that **rolls back safely** if a step fails."
+      - "Built shared **Azure Service Bus** packages that replaced hand-written messaging code in **three services**, cutting about **1,900 lines**, with **tracing built in** so one request can be followed from service to service."
+      - "Improving **developer experience** by extending the team's **agentic GitHub workflows** so AI agents explain failed checks, summarize releases and keep docs current."
   - company: "CoverGo"
     role: "Senior Software Engineer"
     startDate: "2025-02"
