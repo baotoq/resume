@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test.describe("resume without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("shows the name and work experience", async ({ page }) => {
+    await page.goto("/");
+
+    const sections = page.locator("main > div > div");
+    for (const name of [/to quoc bao/i, /work experience/i]) {
+      const heading = page.getByRole("heading", { name });
+      await expect(heading).toBeVisible();
+      await expect(sections.filter({ has: heading })).toHaveCSS("opacity", "1");
+    }
+  });
+});
+
 test.describe("resume page smoke", () => {
   test("renders with no console errors and shows all major sections", async ({
     page,

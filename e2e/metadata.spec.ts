@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://baotoq.dev";
+
 test.describe("page metadata", () => {
   test("has a non-empty document title", async ({ page }) => {
     await page.goto("/");
@@ -33,10 +35,9 @@ test.describe("page metadata", () => {
 
   test("Open Graph url points at the site origin", async ({ page }) => {
     await page.goto("/");
-    // siteUrl falls back to the local origin (NEXT_PUBLIC_SITE_URL unset).
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
       "content",
-      /localhost:3000/,
+      siteUrl,
     );
   });
 
@@ -52,7 +53,7 @@ test.describe("page metadata", () => {
     await page.goto("/");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      /localhost:3000/,
+      siteUrl,
     );
   });
 

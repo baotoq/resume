@@ -23,7 +23,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
       </h2>
       <Card>
         <CardContent>
-          <dl className="flex flex-col gap-4">
+          <dl className="flex flex-col gap-4 print:gap-2">
             {categories.map(([category, list]) => (
               <div
                 key={category}
@@ -37,7 +37,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
                     <Badge
                       key={skill}
                       variant="outline"
-                      className="border-transparent bg-(--color-accent-start)/10 px-2.5 py-1 text-[13px] font-medium text-(--color-accent-strong-start)"
+                      className="border-transparent bg-(--color-accent-start)/10 px-2.5 py-1 text-[13px] font-medium text-(--color-accent-strong-start) print:py-0.5"
                     >
                       {skill}
                     </Badge>

@@ -113,7 +113,7 @@ export function CertificationsSection({
       <h2 className="text-2xl font-semibold leading-[1.2] text-foreground mb-6">
         Certifications
       </h2>
-      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 print:grid-cols-3 print:gap-2">
         {ordered.map((entry) => (
           <CompactCert
             key={`${entry.name}-${entry.issuer}-${entry.issuedDate}`}

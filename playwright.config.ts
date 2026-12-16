@@ -23,7 +23,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: isCI ? "pnpm run build && pnpm start" : "pnpm run dev",
+    command: isCI ? "pnpm start" : "pnpm run dev",
     url: baseURL,
     reuseExistingServer: !isCI,
     timeout: 120_000,

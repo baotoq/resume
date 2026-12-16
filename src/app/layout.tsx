@@ -19,16 +19,16 @@ const robotoMono = Roboto_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const description =
   "Senior backend engineer building distributed systems — .NET, Go, and Kubernetes-native architectures across insurance, e-commerce, and enterprise platforms.";
 
 export function generateMetadata(): Metadata {
   const { resume } = loadResume();
   const title = `${resume.name} — ${resume.title}`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || resume.website;
 
   return {
-    metadataBase: new URL(siteUrl),
+    metadataBase: siteUrl ? new URL(siteUrl) : undefined,
     title: {
       default: title,
       template: `%s — ${resume.name}`,
