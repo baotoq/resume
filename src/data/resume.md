@@ -15,11 +15,12 @@ experience:
     link: "https://www.linkedin.com/company/143905065/"
     tech_stack: [".NET", "Claude", "React", "Cosmos DB", "Redis", "Docker", "Kubernetes", "Terraform", "GitHub", "Azure"]
     bullets:
-      - "Building **Managed ERP**, an Azure cloud service that hosts JTL-Wawi for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
-      - "Re-architected the job engine on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps automatically and rolls back cleanly, so failed setups no longer need manual cleanup."
-      - "Built the **provisioning agent**, a .NET Windows service on each merchant's VM that installs and updates JTL-Wawi, keeps itself up to date, and reports its health back to the platform. Added a migration path from older MSI installs that **rolls back safely** if a step fails."
+      - "Building an **Azure cloud platform** that hosts JTL-Wawi, the company's ERP, for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
+      - "Re-architected the job engine and VM provisioning on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps, takes ready VMs from a pool and cleans up after a failed setup on its own, followed in **one trace** from start to end."
+      - "Built the **provisioning agent**, a .NET Windows service on each merchant's VM that installs and updates JTL-Wawi, keeps itself up to date, and reports its health back to the platform. Added a migration path from older installer-based setups that **rolls back safely** if a step fails."
       - "Built shared **Azure Service Bus** packages that replaced hand-written messaging code in **three services**, cutting about **1,900 lines**, with **tracing built in** so one request can be followed from service to service."
-      - "Improving **developer experience** by extending the team's **agentic GitHub workflows** so AI agents explain failed checks, summarize releases and keep docs current."
+      - "Set up a **.NET Aspire** local stack that runs the platform's **three backend services** together on **Azure emulators**, with distributed tracing and an end-to-end CI job, so engineers develop and test **without touching shared Azure**."
+      - "Improving **developer experience** by extending the team's **agentic GitHub workflows**: AI agents **fix failed CI checks**, build and test their own pull requests, summarize releases and keep docs current."
   - company: "CoverGo"
     role: "Senior Software Engineer"
     startDate: "2025-02"
