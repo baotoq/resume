@@ -2,6 +2,7 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { applyThemeColor } from "@/lib/theme-color";
 import { cn } from "@/lib/utils";
 
 const OPTIONS = [
@@ -12,14 +13,16 @@ const OPTIONS = [
 
 export function ThemePicker() {
   const [theme, setTheme] = useState("dark");
-  useEffect(
-    () => setTheme(document.documentElement.dataset.theme ?? "dark"),
-    [],
-  );
+  useEffect(() => {
+    const current = document.documentElement.dataset.theme ?? "dark";
+    setTheme(current);
+    applyThemeColor(current);
+  }, []);
 
   const choose = (choice: string) => {
     setTheme(choice);
     document.documentElement.dataset.theme = choice;
+    applyThemeColor(choice);
     try {
       localStorage.setItem("theme", choice);
     } catch {

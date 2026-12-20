@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Lato, Roboto_Mono } from "next/font/google";
 import { PrintModeListener } from "@/lib/print-mode";
 import { loadResume } from "@/lib/resume";
+import { THEME_COLORS } from "@/lib/theme-color";
 import "./globals.css";
 
 const lato = Lato({
@@ -58,8 +59,8 @@ export function generateMetadata(): Metadata {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.dark },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
   ],
 };
 
