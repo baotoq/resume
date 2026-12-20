@@ -29,6 +29,9 @@ try {
     reducedMotion: "reduce",
   });
   const page = await context.newPage();
+  // On Vercel builds GitHubStats fetches /api/github, a Go function this
+  // Next server does not serve; its unread 404 body keeps networkidle away.
+  await page.route("**/api/github", (route) => route.abort());
 
   await page.goto(base, { waitUntil: "networkidle" });
   await page.waitForFunction((attribute) => {
@@ -55,6 +58,9 @@ try {
     }
     console.log(`✓ ${t.path} (${statSync(t.path).size} bytes)`);
   }
+} catch (error) {
+  console.error(error);
+  process.exitCode = 1;
 } finally {
   server.close();
   await browser?.close();
