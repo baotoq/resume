@@ -11,7 +11,7 @@ export function RedisIcon({ size }: SizedIconProps) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <title>Redis</title>
-      <g transform="translate(5.9 -9.4) scale(0.908)">
+      <g transform="translate(4.2 -9.6) scale(0.935)">
         <path
           fill="#A41E11"
           d="M121.8 93.1c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.9-11.5 3.8-17.3 1S13 98.1 6.3 94.9c-3.3-1.6-5-2.9-5-4.2V78s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c0 1.3-1.5 2.7-4.9 4.4z"
@@ -47,7 +47,7 @@ export function RedisIcon({ size }: SizedIconProps) {
         x="64"
         y="128"
         textAnchor="middle"
-        fontSize="34"
+        fontSize="30"
         fontFamily="Arial, sans-serif"
         fontWeight="700"
         fill="currentColor"
