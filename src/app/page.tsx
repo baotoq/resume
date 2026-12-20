@@ -34,10 +34,10 @@ export default function Page() {
           <Header resume={resume} email={contact.email} phone={contact.phone} />
         </AnimateIn>
         <AnimateIn delay={0.1}>
-          <WorkExperience experience={resume.experience} />
+          <CertificationsSection certifications={resume.certifications ?? []} />
         </AnimateIn>
         <AnimateIn delay={0.2}>
-          <CertificationsSection certifications={resume.certifications ?? []} />
+          <WorkExperience experience={resume.experience} />
         </AnimateIn>
         <AnimateIn delay={0.3}>
           <EducationSection education={resume.education ?? []} />

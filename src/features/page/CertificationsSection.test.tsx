@@ -11,21 +11,24 @@ describe("CertificationsSection (data contract)", () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it("renders each certification by abbreviation, or by name when it has none, without the issuer text", () => {
+  it("renders each certification as a badge named after the certification", () => {
     render(<CertificationsSection certifications={certifications} />);
     for (const cert of certifications) {
-      const title = cert.abbrev ?? cert.name;
+      const name = cert.url ? `${cert.name} (opens in new tab)` : cert.name;
       expect(
-        screen.getByRole("heading", { level: 3, name: title }),
+        screen.getByRole(cert.url ? "link" : "button", { name }),
       ).toBeInTheDocument();
-      expect(screen.queryByText(cert.issuer)).toBeNull();
     }
   });
 
-  it("labels the expiry date as the validity end", () => {
+  it("labels the expiry date as the validity end in the print list", () => {
     render(<CertificationsSection certifications={certifications} />);
     const expiring = certifications.filter((c) => c.expiresDate).length;
-    expect(screen.getAllByText(/^Valid until /)).toHaveLength(expiring);
+    expect(
+      screen
+        .getAllByRole("listitem")
+        .filter((li) => li.textContent?.includes("Valid until ")),
+    ).toHaveLength(expiring);
   });
 
   it("links certifications that have a url securely in a new tab", () => {

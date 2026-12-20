@@ -38,6 +38,7 @@ export const CertificationEntrySchema = z
     issuedDate: yearMonth,
     expiresDate: yearMonth.optional(),
     logo_url: z.string().optional(),
+    logo_url_light: z.string().optional(),
     url: z.string().optional(),
     featured: z.boolean().optional(),
     summary: z.string().optional(),

@@ -58,6 +58,23 @@ html[data-theme="dark"]:not([data-print]) {
   display: flex;
   align-items: center;
 }
+.cert-logo-dark {
+  display: none;
+}
+html[data-theme="dark"]:not([data-print]) .cert-logo-light {
+  display: none;
+}
+html[data-theme="dark"]:not([data-print]) .cert-logo-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-print]) .cert-logo-light {
+    display: none;
+  }
+  html:not([data-theme="light"]):not([data-print]) .cert-logo-dark {
+    display: block;
+  }
+}
 [data-tech-stack] {
   align-self: center;
   padding: 0.5rem;

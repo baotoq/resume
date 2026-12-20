@@ -84,7 +84,7 @@ test.describe("sections rendering and accessibility", () => {
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });
 
-  test("Certifications section renders KCNA entry with credly link", async ({
+  test("Certifications section renders KCNA badge with credly link", async ({
     page,
   }) => {
     const consoleErrors = captureErrors(page);
@@ -94,11 +94,6 @@ test.describe("sections rendering and accessibility", () => {
     await expect(
       page.getByRole("heading", { name: /certifications/i }),
     ).toBeVisible();
-
-    const kcnaHeading = page.getByRole("heading", {
-      name: /KCNA/i,
-    });
-    await expect(kcnaHeading).toBeVisible();
 
     const credlyLink = page.getByRole("link", {
       name: /KCNA.*opens in new tab/i,
