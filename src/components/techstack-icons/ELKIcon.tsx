@@ -43,7 +43,7 @@ export function ELKIcon({ size }: SizedIconProps) {
       </g>
       <text
         x="40"
-        y="78"
+        y="80"
         textAnchor="middle"
         fontSize="17"
         fontFamily="Arial, sans-serif"

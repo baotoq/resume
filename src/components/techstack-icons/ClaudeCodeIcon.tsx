@@ -24,12 +24,12 @@ SOFTWARE.
 
 export function ClaudeCodeIcon() {
   return (
-    <span className="inline-flex">
+    <span className="flex">
       <svg
         role="img"
         aria-label="Claude Code"
-        viewBox="0 0 56 48"
-        className="claude-code h-11 w-auto"
+        viewBox="0 5 56 43"
+        className="claude-code h-10 w-auto"
         fillRule="evenodd"
       >
         <title>Claude Code</title>

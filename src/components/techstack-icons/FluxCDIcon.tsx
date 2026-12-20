@@ -65,8 +65,8 @@ export function FluxCDIcon({ size }: SizedIconProps) {
         x="32"
         y="78"
         textAnchor="middle"
-        fill="#326CE5"
-        fontSize="23"
+        fill="currentColor"
+        fontSize="21"
         fontFamily="Arial, sans-serif"
         fontWeight="600"
       >

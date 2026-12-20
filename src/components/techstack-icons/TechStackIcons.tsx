@@ -1,20 +1,13 @@
 import Amazonwebservice from "react-devicons/amazonwebservices/original-wordmark";
-import Cosmosdb from "react-devicons/cosmosdb/original";
-import Docker from "react-devicons/docker/original-wordmark";
-import Dotnet from "react-devicons/dotnetcore/original";
 import Facebook from "react-devicons/facebook/original";
 import Github from "react-devicons/github/original-wordmark";
 import Go from "react-devicons/go/original";
 import Grafana from "react-devicons/grafana/original-wordmark";
-import Graphql from "react-devicons/graphql/plain";
 import Kubernetes from "react-devicons/kubernetes/plain";
 import Microsoftsqlserver from "react-devicons/microsoftsqlserver/plain-wordmark";
 import Mongodb from "react-devicons/mongodb/original-wordmark";
-import Mysql from "react-devicons/mysql/original";
 import Neo4j from "react-devicons/neo4j/original-wordmark";
-import Postgresql from "react-devicons/postgresql/original-wordmark";
 import ReactIcon from "react-devicons/react/original-wordmark";
-import Redis from "react-devicons/redis/original-wordmark";
 import Tailwindcss from "react-devicons/tailwindcss/original";
 import Terraform from "react-devicons/terraform/original-wordmark";
 import Typescript from "react-devicons/typescript/original";
@@ -24,14 +17,21 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { AzureIcon } from "./AzureIcon";
 import { ClaudeCodeIcon } from "./ClaudeCodeIcon";
+import { CosmosDbIcon } from "./CosmosDbIcon";
 import { DapperIcon } from "./DapperIcon";
 import { DaprIcon } from "./DaprIcon";
+import { DockerIcon } from "./DockerIcon";
+import { DotnetIcon } from "./DotnetIcon";
 import { EFCoreIcon } from "./EFCoreIcon";
 import { ELKIcon } from "./ELKIcon";
 import { FluxCDIcon } from "./FluxCDIcon";
+import { GraphqlIcon } from "./GraphqlIcon";
 import { GrpcIcon } from "./GrpcIcon";
 import type { SizedIconProps } from "./icon-props";
+import { MySqlIcon } from "./MySqlIcon";
 import { OdooIcon } from "./OdooIcon";
+import { PostgresqlIcon } from "./PostgresqlIcon";
+import { RedisIcon } from "./RedisIcon";
 import { TooltipWrapper } from "./TooltipWrapper";
 
 interface TechStackIconsProps {
@@ -49,21 +49,21 @@ function ReactCombinedIcon({ size }: SizedIconProps) {
 
 const TECH_ICON_MAP: Record<string, IconComponent> = {
   go: Go,
-  ".net": Dotnet,
+  ".net": DotnetIcon,
   kubernetes: Kubernetes,
   terraform: Terraform,
-  docker: Docker,
+  docker: DockerIcon,
   grafana: Grafana,
   github: Github,
   aws: Amazonwebservice,
   azure: AzureIcon,
   typescript: Typescript,
-  graphql: Graphql,
-  postgresql: Postgresql,
+  graphql: GraphqlIcon,
+  postgresql: PostgresqlIcon,
   mongodb: Mongodb,
   neo4j: Neo4j,
-  redis: Redis,
-  mysql: Mysql,
+  redis: RedisIcon,
+  mysql: MySqlIcon,
   mssql: Microsoftsqlserver,
   react: ReactCombinedIcon,
   vue: Vuejs,
@@ -77,7 +77,13 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   grpc: GrpcIcon,
   odoo: OdooIcon,
   claude: ClaudeCodeIcon,
-  "cosmos db": Cosmosdb,
+  "cosmos db": CosmosDbIcon,
+};
+
+const ICON_FIT_SCALE: Record<string, number> = {
+  docker: 1.208,
+  mongodb: 1.053,
+  mssql: 1.235,
 };
 
 function normalizeTech(tech: string) {
@@ -91,7 +97,19 @@ function TechIcon({ tech }: { tech: string }) {
   if (Icon) {
     return (
       <TooltipWrapper content={tech}>
-        <Icon size={40} />
+        {ICON_FIT_SCALE[key] ? (
+          <span
+            className="flex"
+            style={{
+              scale: ICON_FIT_SCALE[key],
+              marginInline: `${((ICON_FIT_SCALE[key] - 1) * 40) / 2}px`,
+            }}
+          >
+            <Icon size={40} />
+          </span>
+        ) : (
+          <Icon size={40} />
+        )}
       </TooltipWrapper>
     );
   }

@@ -13,7 +13,7 @@ experience:
     description: "JTL-Software is a leading German E-commerce software company, whose JTL-Wawi ERP powers **15,000+ online merchants** across Europe."
     logo_url: "/jtl_logo.svg"
     link: "https://www.linkedin.com/company/143905065/"
-    tech_stack: [".NET", "Claude", "React", "Cosmos DB", "Redis", "Docker", "Kubernetes", "Terraform", "GitHub", "Azure"]
+    tech_stack: [".NET", "React", "Cosmos DB", "Redis", "Docker", "Kubernetes", "Terraform", "Azure", "GitHub", "Claude"]
     bullets:
       - "Building an **Azure cloud platform** that hosts JTL-Wawi, the company's ERP, for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
       - "Re-architected the job engine and VM provisioning on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps, takes ready VMs from a pool and cleans up after a failed setup on its own, followed in **one trace** from start to end."
@@ -28,7 +28,7 @@ experience:
     description: "CoverGo is a Series A Insurtech SaaS startup (raised $17.7M) whose **no-code platform** lets insurers launch products, sell policies and handle claims without custom code."
     logo_url: "/covergo_logo.svg"
     link: "https://www.linkedin.com/company/covergo"
-    tech_stack: [".NET", "Claude", "GraphQL", "Dapr", "Vue", "MongoDB", "Redis", "Docker", "Kubernetes", "FluxCD", "GitHub", "AWS"]
+    tech_stack: [".NET", "GraphQL", "Dapr", "Vue", "MongoDB", "Redis", "Docker", "Kubernetes", "FluxCD", "AWS", "GitHub", "Claude"]
     bullets:
       - "Delivered **end-to-end quoting** for a multi-tenant insurance policy administration platform, from product setup to premium calculation, with scalable .NET 8 GraphQL services and Vue.js frontends."
       - "Used **Dapr** so services talked to each other through pub/sub and service calls, with **retries and tracing built in** instead of hand-written in every service."
@@ -41,7 +41,7 @@ experience:
     description: "Upmesh is a pre-Series A E-commerce SaaS startup (raised $10.5M) that lets sellers **sell on Facebook and Instagram livestreams**: viewers comment to buy, and orders are created automatically."
     logo_url: "/upmesh_logo.svg"
     link: "https://www.linkedin.com/company/upmeshlive/home"
-    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "ELK Stack", "Docker", "Kubernetes", "FluxCD", "Terraform", "GitHub", "AWS"]
+    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "ELK Stack", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
     images:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
