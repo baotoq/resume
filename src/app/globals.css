@@ -112,6 +112,12 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 [data-tech-stack] svg:not([fill], :has([fill="#6AD7E5"])) {
   fill: var(--tech-label);
 }
+[data-tech-stack] .go-outline {
+  fill: light-dark(#000, #c9d1da);
+}
+[data-tech-stack] [stop-color="#114a8b"] {
+  stop-color: light-dark(#114a8b, #3b7fd0);
+}
 [data-tech-stack] .docker-outline {
   fill: light-dark(#3a4d54, #2a8db3);
 }

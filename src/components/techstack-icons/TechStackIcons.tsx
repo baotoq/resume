@@ -1,7 +1,6 @@
 import Amazonwebservice from "react-devicons/amazonwebservices/original-wordmark";
 import Facebook from "react-devicons/facebook/original";
 import Github from "react-devicons/github/original-wordmark";
-import Go from "react-devicons/go/original";
 import Grafana from "react-devicons/grafana/original-wordmark";
 import Kubernetes from "react-devicons/kubernetes/plain";
 import Microsoftsqlserver from "react-devicons/microsoftsqlserver/plain-wordmark";
@@ -25,6 +24,7 @@ import { DotnetIcon } from "./DotnetIcon";
 import { EFCoreIcon } from "./EFCoreIcon";
 import { ELKIcon } from "./ELKIcon";
 import { FluxCDIcon } from "./FluxCDIcon";
+import { GoIcon } from "./GoIcon";
 import { GraphqlIcon } from "./GraphqlIcon";
 import { GrpcIcon } from "./GrpcIcon";
 import type { SizedIconProps } from "./icon-props";
@@ -48,7 +48,7 @@ function ReactCombinedIcon({ size }: SizedIconProps) {
 }
 
 const TECH_ICON_MAP: Record<string, IconComponent> = {
-  go: Go,
+  go: GoIcon,
   ".net": DotnetIcon,
   kubernetes: Kubernetes,
   terraform: Terraform,
