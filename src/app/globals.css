@@ -9,9 +9,9 @@
 
 :root {
   color-scheme: light dark;
-  --background: light-dark(oklch(0.985 0 0), #101419);
+  --background: light-dark(oklch(0.955 0.004 250), #101419);
   --foreground: light-dark(oklch(0.21 0.006 286), #edf2f7);
-  --card: light-dark(oklch(1 0 0), #191f26);
+  --card: light-dark(oklch(0.99 0.002 250), #191f26);
   --card-foreground: light-dark(oklch(0.21 0.006 286), #edf2f7);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.006 286);
@@ -435,6 +435,9 @@ html[data-print],
 [data-print] body,
 [data-print] main {
   background: #ffffff !important;
+}
+html[data-print] {
+  --card: #ffffff;
 }
 [data-print] main {
   padding-inline: 0;
