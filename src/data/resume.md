@@ -40,7 +40,7 @@ experience:
     description: "Upmesh is a pre-Series A E-commerce SaaS startup (raised $10.5M) that lets sellers **sell on Facebook and Instagram livestreams**: viewers comment to buy, and orders are created automatically."
     logo_url: "/upmesh_logo.svg"
     link: "https://www.linkedin.com/company/upmeshlive/home"
-    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "OpenTelemetry", "ELK Stack", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
+    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "OpenSearch", "OpenTelemetry", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
     images:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
@@ -48,7 +48,7 @@ experience:
     bullets:
       - "Built **.NET** and **Golang** services for the **comments-to-carts** engine, handling **10k+ comments/sec** during flash-sale livestreams: spotting products in Facebook comments, adding them to the buyer's cart and replying within seconds."
       - "Integrated **Stripe** payments and 3rd-party shipping partners into the checkout flow, so buyers could **pay with a card in a few taps** right after commenting."
-      - "Built product and order search on **Elasticsearch** over **10M+ records**, so sellers could find any item or order instantly."
+      - "Built product and order search on **OpenSearch** over **10M+ records**, so sellers could find any item or order instantly."
       - "Owned **platform engineering** alongside feature work: gave every new engineer their **own Kubernetes namespace** on day one and set up **FluxCD** auto-deploys for every new build."
   - company: "AS White Global"
     role: "Software Engineer"
@@ -81,7 +81,7 @@ experience:
       - "Kept **90%+ code coverage** with unit and integration tests."
 skills:
   "Languages & Frameworks": "C#, ASP.NET Core, Go, TypeScript, React, Vue, GraphQL, gRPC, Dapr"
-  "Data": "PostgreSQL, MySQL, MS SQL, MongoDB, Cosmos DB, Redis, Elasticsearch, Neo4j"
+  "Data": "PostgreSQL, MySQL, MS SQL, MongoDB, Cosmos DB, Redis, OpenSearch, Neo4j"
   "Cloud & DevOps": "Azure, AWS, Kubernetes, Docker, Terraform, FluxCD, GitOps, GitHub Actions, Azure DevOps, OpenTelemetry, Grafana"
 education:
   - degree: "Bachelor of Computer Science"

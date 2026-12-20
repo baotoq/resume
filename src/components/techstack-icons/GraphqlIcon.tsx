@@ -4,12 +4,17 @@ export function GraphqlIcon({ size }: SizedIconProps) {
   const h = resolveSize(size);
   return (
     <svg
-      width={(h * 133.32) / 139.49}
+      width={(h * 133.32) / 132.52}
       height={h}
-      viewBox="-1 6.47 133.32 139.49"
+      viewBox="-1 6.47 133.32 132.52"
+      overflow="visible"
       xmlns="http://www.w3.org/2000/svg"
     >
       <title>GraphQL</title>
+      <polygon
+        fill="#fff"
+        points="65.5,6.47 103.2,28.23 103.2,71.77 65.5,93.53 27.8,71.77 27.8,28.23"
+      />
       <path
         fillRule="evenodd"
         clipRule="evenodd"

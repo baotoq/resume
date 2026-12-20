@@ -116,14 +116,17 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 [data-tech-stack] [stop-color="#114a8b"] {
   stop-color: light-dark(#114a8b, #3b7fd0);
 }
+[data-tech-stack] .docker-detail {
+  fill: #3a4d54;
+}
 [data-tech-stack] .docker-outline {
-  fill: light-dark(#3a4d54, #2a8db3);
+  fill: light-dark(#3a4d54, #d4eef1);
 }
 [data-tech-stack] [fill="#0D2192"] {
   fill: light-dark(#0d2192, #a5b4fc);
 }
 [data-tech-stack] svg[style*="fill:#0380A2"] {
-  fill: light-dark(#0380a2, #61dafb) !important;
+  fill: light-dark(#087ea4, #58c4dc) !important;
 }
 [data-tech-stack] [fill="#00618A"] {
   fill: light-dark(#00618a, #5fb0d4);
@@ -137,11 +140,19 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 .splunk-chevron {
   fill: light-dark(#4f8a2a, #65a637);
 }
+.opensearch-blue {
+  fill: light-dark(#005eb8, #00a3e0);
+}
+
+.opensearch-navy {
+  fill: light-dark(#003b5c, #b9d9eb);
+}
+
 .prometheus-wordmark {
   fill: light-dark(#5f6062, #c9cacc);
   stroke: light-dark(#5f6062, #c9cacc);
 }
-.otel-knockout {
+.icon-knockout {
   fill: var(--card);
   stroke: var(--card);
 }
@@ -163,9 +174,6 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 .opentracing-tracing {
   fill: light-dark(#1f86b3, #7cc3e8);
   stroke: light-dark(#1f86b3, #7cc3e8);
-}
-.elastic-wordmark {
-  fill: light-dark(#1c1e23, #ffffff);
 }
 .mysql-sql {
   fill: light-dark(#b87200, #e48e00);

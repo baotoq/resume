@@ -4,9 +4,10 @@ export function DapperIcon({ size }: SizedIconProps) {
   const w = resolveSize(size);
   return (
     <svg
-      width={w}
+      width={(w * 128) / 122.24}
       height={w}
-      viewBox="0 0 128 128"
+      viewBox="0 0 128 122.24"
+      overflow="visible"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >

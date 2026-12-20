@@ -1,14 +1,11 @@
 import Amazonwebservice from "react-devicons/amazonwebservices/original-wordmark";
 import Facebook from "react-devicons/facebook/original";
 import Github from "react-devicons/github/original-wordmark";
-import Microsoftsqlserver from "react-devicons/microsoftsqlserver/plain-wordmark";
-import Mongodb from "react-devicons/mongodb/original-wordmark";
 import Neo4j from "react-devicons/neo4j/original-wordmark";
 import ReactIcon from "react-devicons/react/original-wordmark";
 import Tailwindcss from "react-devicons/tailwindcss/original";
 import Terraform from "react-devicons/terraform/original-wordmark";
 import Typescript from "react-devicons/typescript/original";
-import Vuejs from "react-devicons/vuejs/original-wordmark";
 import { Badge } from "@/components/ui/badge";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -20,7 +17,6 @@ import { DaprIcon } from "./DaprIcon";
 import { DockerIcon } from "./DockerIcon";
 import { DotnetIcon } from "./DotnetIcon";
 import { EFCoreIcon } from "./EFCoreIcon";
-import { ELKIcon } from "./ELKIcon";
 import { FluxCDIcon } from "./FluxCDIcon";
 import { GoIcon } from "./GoIcon";
 import { GrafanaIcon } from "./GrafanaIcon";
@@ -29,8 +25,11 @@ import { GrpcIcon } from "./GrpcIcon";
 import type { SizedIconProps } from "./icon-props";
 import { JaegerIcon } from "./JaegerIcon";
 import { KubernetesIcon } from "./KubernetesIcon";
+import { MongoDbIcon } from "./MongoDbIcon";
+import { MssqlIcon } from "./MssqlIcon";
 import { MySqlIcon } from "./MySqlIcon";
 import { OdooIcon } from "./OdooIcon";
+import { OpenSearchIcon } from "./OpenSearchIcon";
 import { OpenTelemetryIcon } from "./OpenTelemetryIcon";
 import { OpenTracingIcon } from "./OpenTracingIcon";
 import { PostgresqlIcon } from "./PostgresqlIcon";
@@ -38,6 +37,7 @@ import { PrometheusIcon } from "./PrometheusIcon";
 import { RedisIcon } from "./RedisIcon";
 import { SplunkIcon } from "./SplunkIcon";
 import { TooltipWrapper } from "./TooltipWrapper";
+import { VueIcon } from "./VueIcon";
 
 interface TechStackIconsProps {
   stack?: string[];
@@ -65,24 +65,24 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   typescript: Typescript,
   graphql: GraphqlIcon,
   postgresql: PostgresqlIcon,
-  mongodb: Mongodb,
+  mongodb: MongoDbIcon,
   neo4j: Neo4j,
   redis: RedisIcon,
   mysql: MySqlIcon,
-  mssql: Microsoftsqlserver,
+  mssql: MssqlIcon,
   react: ReactCombinedIcon,
-  vue: Vuejs,
+  vue: VueIcon,
   tailwindcss: Tailwindcss,
   facebook: Facebook,
   dapr: DaprIcon,
   dapper: DapperIcon,
   "ef core": EFCoreIcon,
-  "elk stack": ELKIcon,
   fluxcd: FluxCDIcon,
   grpc: GrpcIcon,
   odoo: OdooIcon,
   claude: ClaudeCodeIcon,
   "cosmos db": CosmosDbIcon,
+  opensearch: OpenSearchIcon,
   opentelemetry: OpenTelemetryIcon,
   opentracing: OpenTracingIcon,
   jaeger: JaegerIcon,
@@ -91,9 +91,8 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
 };
 
 const ICON_FIT_SCALE: Record<string, number> = {
-  docker: 1.208,
-  mongodb: 1.053,
-  mssql: 1.235,
+  docker: 1.2,
+  react: 1.026,
 };
 
 function normalizeTech(tech: string) {
@@ -103,17 +102,18 @@ function normalizeTech(tech: string) {
 const ICON_SIDE_TRIM: Record<string, [number, number]> = {
   react: [4, 4],
   vue: [3, 3],
-  mongodb: [1.2, 1],
   kubernetes: [4, 4],
   azure: [3, 3],
   fluxcd: [8.8, 8.8],
   go: [8.5, 8.5],
-  "elk stack": [5.3, 5.3],
-  dapper: [6, 5.3],
-  grpc: [2.3, 1.8],
-  mysql: [3, 3],
+  dapper: [6.3, 5.6],
+  grpc: [2.6, 1.9],
   "cosmos db": [0.7, 0.7],
-  redis: [1.5, 1.5],
+  redis: [1.7, 1.7],
+  opentelemetry: [0.4, 0.4],
+  postgresql: [0.5, 0.5],
+  mongodb: [0.4, 0.3],
+  neo4j: [0.6, 0.6],
   claude: [0, 1.6],
 };
 
@@ -148,7 +148,7 @@ function TechIcon({ tech }: { tech: string }) {
   return (
     <Badge
       variant="secondary"
-      className="transition-transform duration-200 ease-out hover:scale-[1.25] motion-reduce:transition-none motion-reduce:transform-none"
+      className="transition-transform duration-200 ease-out hover:scale-[1.4] motion-reduce:transition-none motion-reduce:transform-none"
     >
       {tech}
     </Badge>

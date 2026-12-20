@@ -6,9 +6,10 @@ export function GrpcIcon({ size }: SizedIconProps) {
   const id = useId();
   return (
     <svg
-      width={w}
+      width={(w * 128) / 119.68}
       height={w}
-      viewBox="0 0 128 128"
+      viewBox="0 0 128 119.68"
+      overflow="visible"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
