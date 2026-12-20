@@ -56,20 +56,20 @@ html[data-theme="dark"]:not([data-print]) {
   display: flex;
   align-items: center;
 }
-.cert-logo-dark {
+.logo-dark {
   display: none;
 }
-html[data-theme="dark"]:not([data-print]) .cert-logo-light {
+html[data-theme="dark"]:not([data-print]) .logo-light {
   display: none;
 }
-html[data-theme="dark"]:not([data-print]) .cert-logo-dark {
+html[data-theme="dark"]:not([data-print]) .logo-dark {
   display: block;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]):not([data-print]) .cert-logo-light {
+  html:not([data-theme="light"]):not([data-print]) .logo-light {
     display: none;
   }
-  html:not([data-theme="light"]):not([data-print]) .cert-logo-dark {
+  html:not([data-theme="light"]):not([data-print]) .logo-dark {
     display: block;
   }
 }

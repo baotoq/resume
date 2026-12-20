@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatDateRange } from "@/lib/dates";
 import type { EducationEntry } from "@/lib/resume-schema";
+import { cn } from "@/lib/utils";
 
 interface EducationSectionProps {
   education: EducationEntry[];
@@ -24,12 +25,24 @@ export function EducationSection({ education }: EducationSectionProps) {
                   <div className="flex items-center gap-3">
                     {entry.logo_url && (
                       <div className="shrink-0 print:hidden">
+                        {entry.logo_url_light && (
+                          <Image
+                            src={entry.logo_url_light}
+                            alt={entry.institution}
+                            width={80}
+                            height={80}
+                            className="logo-light rounded-md size-11 sm:size-[60px] object-contain"
+                          />
+                        )}
                         <Image
                           src={entry.logo_url}
-                          alt={entry.institution}
+                          alt={entry.logo_url_light ? "" : entry.institution}
                           width={80}
                           height={80}
-                          className="rounded-md size-11 sm:size-[60px] object-contain"
+                          className={cn(
+                            entry.logo_url_light && "logo-dark",
+                            "rounded-md size-11 sm:size-[60px] object-contain",
+                          )}
                         />
                       </div>
                     )}

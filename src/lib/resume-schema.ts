@@ -26,6 +26,7 @@ export const EducationEntrySchema = z
     endDate: yearMonth.nullable(),
     details: z.string().optional(),
     logo_url: z.string().optional(),
+    logo_url_light: z.string().optional(),
     link: z.string().optional(),
   })
   .strict();

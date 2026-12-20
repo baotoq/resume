@@ -90,6 +90,7 @@ education:
     startDate: "2014-09"
     endDate: "2018-06"
     logo_url: "/tdt-icon.png"
+    logo_url_light: "/tdt-icon-light.png"
     link: "https://www.linkedin.com/school/ton-duc-thang-university"
 certifications:
   - name: "Kubestronaut"

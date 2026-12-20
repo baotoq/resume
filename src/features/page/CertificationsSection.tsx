@@ -33,13 +33,13 @@ function CertLogo({
           src={entry.logo_url_light}
           alt=""
           loading="lazy"
-          className={cn("cert-logo-light", imgClass)}
+          className={cn("logo-light", imgClass)}
         />
         <img
           src={entry.logo_url}
           alt=""
           loading="lazy"
-          className={cn("cert-logo-dark", imgClass)}
+          className={cn("logo-dark", imgClass)}
         />
       </>
     );
