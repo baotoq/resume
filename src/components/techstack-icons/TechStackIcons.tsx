@@ -9,7 +9,9 @@ import Typescript from "react-devicons/typescript/original";
 import { Badge } from "@/components/ui/badge";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { AzureDevOpsIcon } from "./AzureDevOpsIcon";
 import { AzureIcon } from "./AzureIcon";
+import { AzureServiceBusIcon } from "./AzureServiceBusIcon";
 import { ClaudeCodeIcon } from "./ClaudeCodeIcon";
 import { CosmosDbIcon } from "./CosmosDbIcon";
 import { DapperIcon } from "./DapperIcon";
@@ -34,6 +36,7 @@ import { OpenTelemetryIcon } from "./OpenTelemetryIcon";
 import { OpenTracingIcon } from "./OpenTracingIcon";
 import { PostgresqlIcon } from "./PostgresqlIcon";
 import { PrometheusIcon } from "./PrometheusIcon";
+import { RabbitMqIcon } from "./RabbitMqIcon";
 import { RedisIcon } from "./RedisIcon";
 import { SplunkIcon } from "./SplunkIcon";
 import { TooltipWrapper } from "./TooltipWrapper";
@@ -62,6 +65,8 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   github: Github,
   aws: Amazonwebservice,
   azure: AzureIcon,
+  "azure devops": AzureDevOpsIcon,
+  "azure service bus": AzureServiceBusIcon,
   typescript: Typescript,
   graphql: GraphqlIcon,
   postgresql: PostgresqlIcon,
@@ -83,6 +88,7 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   claude: ClaudeCodeIcon,
   "cosmos db": CosmosDbIcon,
   opensearch: OpenSearchIcon,
+  rabbitmq: RabbitMqIcon,
   opentelemetry: OpenTelemetryIcon,
   opentracing: OpenTracingIcon,
   jaeger: JaegerIcon,
@@ -101,7 +107,7 @@ function normalizeTech(tech: string) {
 
 const ICON_SIDE_TRIM: Record<string, [number, number]> = {
   react: [4, 4],
-  vue: [3, 3],
+  vue: [3.2, 3],
   kubernetes: [4, 4],
   azure: [3, 3],
   fluxcd: [8.8, 8.8],

@@ -13,7 +13,7 @@ experience:
     description: "JTL-Software is a leading German E-commerce software company, whose JTL-Wawi ERP powers **15,000+ online merchants** across Europe."
     logo_url: "/jtl_logo.svg"
     link: "https://www.linkedin.com/company/143905065/"
-    tech_stack: [".NET", "React", "Cosmos DB", "Redis", "OpenTelemetry", "Docker", "Kubernetes", "Terraform", "Azure", "GitHub", "Claude"]
+    tech_stack: [".NET", "React", "Azure Service Bus", "Cosmos DB", "Redis", "OpenTelemetry", "Docker", "Kubernetes", "Terraform", "Azure", "GitHub", "Claude"]
     bullets:
       - "Building an **Azure cloud platform** that hosts JTL-Wawi, the company's ERP, for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
       - "Re-architected the job engine and VM provisioning on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps, takes ready VMs from a pool and cleans up after a failed setup on its own, followed in **one trace** from start to end."
@@ -40,7 +40,7 @@ experience:
     description: "Upmesh is a pre-Series A E-commerce SaaS startup (raised $10.5M) that lets sellers **sell on Facebook and Instagram livestreams**: viewers comment to buy, and orders are created automatically."
     logo_url: "/upmesh_logo.svg"
     link: "https://www.linkedin.com/company/upmeshlive/home"
-    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "OpenSearch", "OpenTelemetry", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
+    tech_stack: [".NET", "EF Core", "Go", "gRPC", "RabbitMQ", "MySQL", "PostgreSQL", "Redis", "OpenSearch", "OpenTelemetry", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
     images:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
@@ -58,7 +58,7 @@ experience:
     logo_url: "/aswhite-logo.svg"
     link: "https://www.linkedin.com/company/as-white-global"
     collapsed: true
-    tech_stack: [".NET", "EF Core", "React", "MSSQL", "Redis", "Docker", "Azure"]
+    tech_stack: [".NET", "EF Core", "React", "MSSQL", "Redis", "Docker", "Azure", "Azure DevOps"]
     bullets:
       - "Developed insurance claim features end to end for a new React **claims portal** on .NET REST APIs that replaced a legacy system."
       - "Tuned SQL queries and indexes, making claim pages **~35% faster** for staff."
@@ -72,7 +72,7 @@ experience:
     logo_url: "/nashtech-inline.svg"
     link: "https://www.linkedin.com/company/nashtech-global"
     collapsed: true
-    tech_stack: [".NET", "Dapper", "gRPC", "Vue", "PostgreSQL", "Neo4j", "Redis", "OpenTracing", "Jaeger", "Prometheus", "Splunk", "Grafana", "Docker", "Kubernetes", "Azure"]
+    tech_stack: [".NET", "Dapper", "gRPC", "Vue", "Azure Service Bus", "PostgreSQL", "Neo4j", "Redis", "OpenTracing", "Jaeger", "Prometheus", "Splunk", "Grafana", "Docker", "Kubernetes", "Azure"]
     bullets:
       - "Wrote a data adapter that converted records from legacy systems into the new platform's format, so both could **run side by side** during the migration."
       - "Developed the Vue.js portal on .NET REST APIs and gRPC services, used daily by the client's **legal team**."

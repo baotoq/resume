@@ -123,7 +123,7 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
   fill: light-dark(#3a4d54, #d4eef1);
 }
 [data-tech-stack] [fill="#0D2192"] {
-  fill: light-dark(#0d2192, #a5b4fc);
+  fill: light-dark(#0d2192, #fff);
 }
 [data-tech-stack] svg[style*="fill:#0380A2"] {
   fill: light-dark(#087ea4, #58c4dc) !important;
@@ -140,6 +140,22 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 .splunk-chevron {
   fill: light-dark(#4f8a2a, #65a637);
 }
+.rabbitmq-orange {
+  fill: light-dark(#e05a00, #ff6600);
+}
+
+.rabbitmq-gray {
+  fill: light-dark(#6f7a75, #a9b5af);
+}
+
+.rabbitmq-wordmark .rabbitmq-orange {
+  stroke: light-dark(#e05a00, #ff6600);
+}
+
+.rabbitmq-wordmark .rabbitmq-gray {
+  stroke: light-dark(#6f7a75, #a9b5af);
+}
+
 .opensearch-blue {
   fill: light-dark(#005eb8, #00a3e0);
 }
@@ -183,12 +199,17 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 }
 .grpc-wordmark {
   fill: light-dark(#008f8c, #00b0ad);
+  stroke: light-dark(#008f8c, #00b0ad);
 }
 .k8s-wordmark {
   fill: light-dark(#326ce5, #6b9cf5);
 }
+[data-tech-stack] .vue-wordmark {
+  stroke: var(--tech-label);
+}
 .flux-wordmark {
   fill: light-dark(#1a1a1a, #ffffff);
+  stroke: light-dark(#1a1a1a, #ffffff);
 }
 .go-wordmark {
   fill: light-dark(#007d9c, #00add8);
