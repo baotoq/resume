@@ -47,13 +47,13 @@ html[data-theme="dark"]:not([data-print]) {
 }
 .company-logo,
 [data-tech-stack] {
-  background: light-dark(transparent, #f4f7fa);
-  color: #18181b;
   border-radius: 0.625rem;
   width: fit-content;
   max-width: 100%;
 }
 .company-logo {
+  background: light-dark(transparent, #f4f7fa);
+  color: #18181b;
   padding-inline: 0.5rem;
   display: flex;
   align-items: center;
@@ -76,8 +76,69 @@ html[data-theme="dark"]:not([data-print]) .cert-logo-dark {
   }
 }
 [data-tech-stack] {
+  color: light-dark(#18181b, #edf2f7);
   align-self: center;
   padding: 0.5rem;
+}
+[data-tech-stack] [fill="#000"] {
+  fill: light-dark(#000, #edf2f7);
+}
+[data-tech-stack] [fill="#100E0F"] {
+  fill: light-dark(#100e0f, #edf2f7);
+}
+[data-tech-stack] [fill="#181616"] {
+  fill: light-dark(#181616, #edf2f7);
+}
+[data-tech-stack] [fill="#1E293B"] {
+  fill: light-dark(#1e293b, #edf2f7);
+}
+[data-tech-stack] [fill="#244B5A"] {
+  fill: light-dark(#244b5a, #edf2f7);
+}
+[data-tech-stack] [fill="#252f3e"] {
+  fill: light-dark(#252f3e, #edf2f7);
+}
+[data-tech-stack] [fill="#3A4D54"] {
+  fill: light-dark(#3a4d54, #9fb1b8);
+}
+[data-tech-stack] [fill="#0D2192"] {
+  fill: light-dark(#0d2192, #8b9cf4);
+}
+[data-tech-stack] [fill="#35495e"] {
+  fill: light-dark(#35495e, #b6c4d2);
+}
+[data-tech-stack] [fill="#636466"] {
+  fill: light-dark(#636466, #edf2f7);
+}
+[data-tech-stack] [fill="#4F372B"] {
+  fill: light-dark(#4f372b, #edf2f7);
+}
+[data-tech-stack] [fill="#4F382B"] {
+  fill: light-dark(#4f382b, #edf2f7);
+}
+[data-tech-stack] [fill="#50382B"] {
+  fill: light-dark(#50382b, #edf2f7);
+}
+[data-tech-stack] [fill="#565656"] {
+  fill: light-dark(#565656, #edf2f7);
+}
+[data-tech-stack] svg:not([fill], :has([fill="#6AD7E5"])) {
+  fill: light-dark(#000, #edf2f7);
+}
+[data-tech-stack] svg:has(> g[fill="#623697"]) {
+  background: radial-gradient(circle closest-side, #fff 92%, transparent 93%);
+}
+[data-tech-stack] svg[style*="fill:#326ce5"] {
+  background: radial-gradient(circle closest-side, #fff 78%, transparent 79%);
+}
+[data-tech-stack] svg[style*="fill:#0380A2"] {
+  fill: light-dark(#0380a2, #61dafb) !important;
+}
+[data-tech-stack] svg[style*="fill:#00618a"] {
+  fill: light-dark(#00618a, #5fb0d4) !important;
+}
+[data-tech-stack] [stroke="#244B5A"] {
+  stroke: light-dark(#244b5a, #edf2f7);
 }
 @media screen and (width < 40rem) {
   [data-slot="card-content"] {

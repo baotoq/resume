@@ -28,7 +28,7 @@ experience:
     description: "CoverGo is a Series A Insurtech SaaS startup (raised $17.7M) whose **no-code platform** lets insurers launch products, sell policies and handle claims without custom code."
     logo_url: "/covergo_logo.svg"
     link: "https://www.linkedin.com/company/covergo"
-    tech_stack: [".NET", "Claude", "GraphQL", "Dapr", "Vue", "Redis", "MongoDB", "Docker", "Kubernetes", "GitHub", "FluxCD", "AWS"]
+    tech_stack: [".NET", "Claude", "GraphQL", "Dapr", "Vue", "MongoDB", "Redis", "Docker", "Kubernetes", "FluxCD", "GitHub", "AWS"]
     bullets:
       - "Delivered **end-to-end quoting** for a multi-tenant insurance policy administration platform, from product setup to premium calculation, with scalable .NET 8 GraphQL services and Vue.js frontends."
       - "Used **Dapr** so services talked to each other through pub/sub and service calls, with **retries and tracing built in** instead of hand-written in every service."
@@ -41,7 +41,7 @@ experience:
     description: "Upmesh is a pre-Series A E-commerce SaaS startup (raised $10.5M) that lets sellers **sell on Facebook and Instagram livestreams**: viewers comment to buy, and orders are created automatically."
     logo_url: "/upmesh_logo.svg"
     link: "https://www.linkedin.com/company/upmeshlive/home"
-    tech_stack: [".NET", "EF Core","Go", "gRPC", "ELK Stack", "MySQL", "PostgreSQL", "Redis", "GitHub", "Docker", "Kubernetes", "FluxCD", "AWS", "Terraform"]
+    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "ELK Stack", "Docker", "Kubernetes", "FluxCD", "Terraform", "GitHub", "AWS"]
     images:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
@@ -59,7 +59,7 @@ experience:
     logo_url: "/aswhite-logo.svg"
     link: "https://www.linkedin.com/company/as-white-global"
     collapsed: true
-    tech_stack: [".NET", "EF Core", "MSSQL", "React", "Redis", "Docker", "Azure"]
+    tech_stack: [".NET", "EF Core", "React", "MSSQL", "Redis", "Docker", "Azure"]
     bullets:
       - "Developed insurance claim features end to end for a new React **claims portal** on .NET REST APIs that replaced a legacy system."
       - "Tuned SQL queries and indexes, making claim pages **~35% faster** for staff."
