@@ -127,14 +127,14 @@ function CertDetails({ entry }: { entry: CertificationEntry }) {
 function CertBadge({ entry }: { entry: CertificationEntry }) {
   const label = entry.draft ? `${entry.name}, not earned yet` : entry.name;
   const triggerClass =
-    "group block rounded-md focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2";
+    "cert-trigger group block rounded-md focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2";
   const badge = (
     <CertLogo
       entry={entry}
       className={cn(
         entry.featured ? "h-[72px] w-[72px]" : "h-12 w-12",
         entry.draft &&
-          "opacity-40 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
+          "opacity-(--cert-draft-opacity) grayscale group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
         "transition duration-200 ease-out group-hover:scale-125 group-hover:drop-shadow-lg group-focus-visible:scale-125 motion-reduce:transition-none motion-reduce:group-hover:scale-100",
       )}
     />
@@ -170,12 +170,45 @@ function CertBadge({ entry }: { entry: CertificationEntry }) {
   );
 }
 
+function CategoryStrip({
+  certifications,
+}: {
+  certifications: CertificationEntry[];
+}) {
+  const groups = Map.groupBy(certifications, (c) => c.category ?? "");
+  return (
+    <WrapRow className="flex flex-wrap justify-center gap-y-5">
+      {[...groups].map(([category, entries]) => (
+        <div
+          key={category}
+          className="flex flex-col items-center gap-1.5 border-l border-border px-3.5 first:border-l-transparent data-line-start:border-l-transparent"
+        >
+          <div className="flex flex-1 items-center gap-2">
+            {entries.map((entry) => (
+              <CertBadge key={entry.name} entry={entry} />
+            ))}
+          </div>
+          {category && (
+            <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              {category}
+            </h3>
+          )}
+        </div>
+      ))}
+    </WrapRow>
+  );
+}
+
 export function CertificationsSection({
   certifications,
 }: CertificationsSectionProps) {
   if (certifications.length === 0) return null;
 
-  const groups = Map.groupBy(certifications, (c) => c.category ?? "");
+  const [primary = [], ...others] = Map.groupBy(
+    certifications,
+    (c) => c.issuer,
+  ).values();
+  const secondary = others.flat();
 
   return (
     <section id="certifications" className="scroll-mt-8">
@@ -191,25 +224,14 @@ export function CertificationsSection({
             </li>
           ))}
       </ul>
-      <WrapRow className="flex flex-wrap justify-center gap-y-5 print:hidden">
-        {[...groups].map(([category, entries]) => (
-          <div
-            key={category}
-            className="flex flex-col items-center gap-1.5 border-l border-border px-3.5 first:border-l-transparent data-line-start:border-l-transparent"
-          >
-            <div className="flex flex-1 items-center gap-2">
-              {entries.map((entry) => (
-                <CertBadge key={entry.name} entry={entry} />
-              ))}
-            </div>
-            {category && (
-              <h3 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                {category}
-              </h3>
-            )}
+      <div className="flex flex-col gap-5 print:hidden">
+        <CategoryStrip certifications={primary} />
+        {secondary.length > 0 && (
+          <div className="border-t border-border pt-5">
+            <CategoryStrip certifications={secondary} />
           </div>
-        ))}
-      </WrapRow>
+        )}
+      </div>
     </section>
   );
 }

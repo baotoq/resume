@@ -4,7 +4,7 @@ title: "Senior Software Engineer"
 github: "https://github.com/baotoq"
 linkedin: "https://www.linkedin.com/in/baotoq"
 website: "https://baotoq.dev"
-bio: "**8+ years** building **.NET** backends for insurtech, e-commerce and SaaS. **Kubestronaut** with all 5 Kubernetes certifications. I enjoy the space where backend meets platform: designing **distributed systems**, automating deploys with **GitOps**, and making life easier for the engineers around me."
+bio: "**8+ years** building **.NET** backends for insurtech, e-commerce and SaaS. **Kubestronaut** with all 5 Kubernetes certifications, now working toward **Golden Kubestronaut**. I enjoy the space where backend meets platform: designing **distributed systems** and automating deploys with **GitOps**."
 experience:
   - company: "JTL-Software"
     role: "Senior Software Engineer"
