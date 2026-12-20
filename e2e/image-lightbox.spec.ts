@@ -23,11 +23,16 @@ function captureErrors(page: import("@playwright/test").Page): string[] {
   return errors;
 }
 
+async function openGallery(page: import("@playwright/test").Page) {
+  await page.goto("/");
+  await page.getByText(/^Show screenshots/).click();
+}
+
 test.describe("image lightbox", () => {
   test("opens lightbox when gallery thumbnail is clicked", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -42,7 +47,7 @@ test.describe("image lightbox", () => {
   test("shows counter with correct initial index", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -58,7 +63,7 @@ test.describe("image lightbox", () => {
   test("navigates to next image with next button", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -77,7 +82,7 @@ test.describe("image lightbox", () => {
   test("navigates to previous image with previous button", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -98,7 +103,7 @@ test.describe("image lightbox", () => {
   test("wraps from last to first image", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 3/i })
@@ -117,7 +122,7 @@ test.describe("image lightbox", () => {
   test("closes lightbox with close button", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -135,7 +140,7 @@ test.describe("image lightbox", () => {
   test("closes lightbox with Escape key", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -153,7 +158,7 @@ test.describe("image lightbox", () => {
   test("navigates with keyboard arrow keys", async ({ page }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 1/i })
@@ -177,7 +182,7 @@ test.describe("image lightbox", () => {
   }) => {
     const consoleErrors = captureErrors(page);
 
-    await page.goto("/");
+    await openGallery(page);
 
     await page
       .getByRole("button", { name: /project screenshot 2/i })
@@ -193,7 +198,7 @@ test.describe("image lightbox", () => {
 
 test("arrow keys slide photos in opposite directions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await openGallery(page);
   await page.getByRole("button", { name: "Project screenshot 1" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.evaluate(() => {

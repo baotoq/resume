@@ -17,6 +17,7 @@ for (const width of [320, 390, 768]) {
       expect(box.x + box.width).toBeLessThanOrEqual(width);
       if (width < 640) await expect(pill).toHaveCSS("min-height", "44px");
     }
+    await page.getByText(/^Show screenshots/).click();
     await page.getByRole("button", { name: "Project screenshot 1" }).click();
     const next = page.getByRole("button", { name: "Next image" });
     await expect(next).toBeInViewport();
