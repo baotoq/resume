@@ -1,6 +1,9 @@
 /** biome-ignore-all lint/performance/noImgElement: external logo URLs from resume data */
 
+import { AsWhiteLogo } from "./AsWhiteLogo";
 import { CoverGoLogo } from "./CovergoLogo";
+import { JtlLogo } from "./JtlLogo";
+import { NashTechLogo } from "./NashTechLogo";
 import { UpmeshLogo } from "./UpmeshLogo";
 
 interface LogoImageProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -13,8 +16,11 @@ const COMPANY_LOGO_MAP: Record<
   string,
   React.FunctionComponent<React.SVGProps<SVGSVGElement>>
 > = {
+  "JTL-Software": JtlLogo,
   CoverGo: CoverGoLogo,
   Upmesh: UpmeshLogo,
+  "AS White Global": AsWhiteLogo,
+  "NashTech Limited": NashTechLogo,
 };
 
 const logoAnchorClass =

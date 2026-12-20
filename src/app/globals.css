@@ -52,9 +52,7 @@ html[data-theme="dark"]:not([data-print]) {
   max-width: 100%;
 }
 .company-logo {
-  background: light-dark(transparent, #f4f7fa);
   color: #18181b;
-  padding-inline: 0.5rem;
   display: flex;
   align-items: center;
 }
@@ -74,6 +72,24 @@ html[data-theme="dark"]:not([data-print]) .cert-logo-dark {
   html:not([data-theme="light"]):not([data-print]) .cert-logo-dark {
     display: block;
   }
+}
+.company-logo [fill="#0B1B45"] {
+  fill: light-dark(#0b1b45, #fff);
+}
+.company-logo [fill="#001F5E"] {
+  fill: light-dark(#001f5e, #fff);
+}
+.company-logo [stop-color="#00163A"] {
+  stop-color: light-dark(#00163a, #fff);
+}
+.company-logo [stop-color="#8A3AC8"] {
+  stop-color: light-dark(#8a3ac8, #b072f0);
+}
+.company-logo [stop-color="#3884EA"] {
+  stop-color: light-dark(#3884ea, #62a6ff);
+}
+.company-logo [fill="#D6001C"] {
+  fill: light-dark(#d6001c, #ff4d5e);
 }
 [data-tech-stack] {
   color: light-dark(#18181b, #edf2f7);

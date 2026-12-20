@@ -2,7 +2,7 @@ export function CoverGoLogo({ ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
-      viewBox="0 0 150 27"
+      viewBox="0 -9.62 152.91 45.87"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >

@@ -1,7 +1,7 @@
 export function UpmeshLogo({ ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 145 41"
+      viewBox="0.79 -5.83 175.14 52.54"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
