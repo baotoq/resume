@@ -147,6 +147,23 @@ test.describe("contact pills row", () => {
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
   });
 
+  test("download PDF link serves a real PDF", async ({ page }) => {
+    // Arrange
+    await page.goto("/");
+    const href = await page
+      .getByRole("link", { name: "Download resume as PDF" })
+      .getAttribute("href");
+
+    // Act
+    const response = await page.request.get(href ?? "");
+
+    // Assert
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+    const body = await response.body();
+    expect(body.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+  });
+
   test("phone pill is visible when PHONE env is set", async ({ page }) => {
     test.skip(
       !process.env.PHONE,
