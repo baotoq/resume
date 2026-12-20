@@ -4,6 +4,8 @@ import { loadResume } from "@/lib/resume";
 import { CertificationsSection } from "./CertificationsSection";
 
 const { certifications = [] } = loadResume().resume;
+const label = (cert: (typeof certifications)[number]) =>
+  cert.draft ? `${cert.name}, not earned yet` : cert.name;
 
 describe("CertificationsSection (data contract)", () => {
   it("renders nothing when there are no certifications", () => {
@@ -14,7 +16,7 @@ describe("CertificationsSection (data contract)", () => {
   it("renders each certification as a badge named after the certification", () => {
     render(<CertificationsSection certifications={certifications} />);
     for (const cert of certifications) {
-      const name = cert.url ? `${cert.name} (opens in new tab)` : cert.name;
+      const name = cert.url ? `${label(cert)} (opens in new tab)` : label(cert);
       expect(
         screen.getByRole(cert.url ? "link" : "button", { name }),
       ).toBeInTheDocument();
@@ -36,7 +38,7 @@ describe("CertificationsSection (data contract)", () => {
     for (const cert of certifications) {
       if (!cert.url) continue;
       const link = screen.getByRole("link", {
-        name: `${cert.name} (opens in new tab)`,
+        name: `${label(cert)} (opens in new tab)`,
       });
       expect(link).toHaveAttribute("href", cert.url);
       expect(link).toHaveAttribute("target", "_blank");

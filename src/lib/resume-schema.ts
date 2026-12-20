@@ -34,17 +34,23 @@ export const EducationEntrySchema = z
 export const CertificationEntrySchema = z
   .object({
     name: z.string().min(1),
-    abbrev: z.string().max(4).optional(),
+    abbrev: z.string().max(6).optional(),
     issuer: z.string().min(1),
-    issuedDate: yearMonth,
+    issuedDate: yearMonth.optional(),
     expiresDate: yearMonth.optional(),
     logo_url: z.string().optional(),
     logo_url_light: z.string().optional(),
     url: z.string().optional(),
     featured: z.boolean().optional(),
+    category: z.string().optional(),
+    draft: z.boolean().optional(),
     summary: z.string().optional(),
   })
-  .strict();
+  .strict()
+  .refine((c) => c.draft || c.issuedDate, {
+    message: "issuedDate is required unless the certification is a draft",
+    path: ["issuedDate"],
+  });
 
 export const ResumeSchema = z
   .object({
