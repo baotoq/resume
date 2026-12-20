@@ -18,7 +18,7 @@ export function Header({ resume, email, phone }: HeaderProps) {
         <div className="accent-glow-bottom" aria-hidden="true" />
         <CardContent className="relative flex flex-col gap-4">
           <ThemePicker />
-          <div className="flex flex-col gap-2 pr-12 print:pr-0">
+          <div className="flex flex-col gap-2 sm:pr-64 print:pr-0">
             <h1 className="accent-gradient-text text-3xl font-semibold text-balance">
               {resume.name}
             </h1>

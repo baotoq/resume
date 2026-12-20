@@ -61,10 +61,10 @@ test("dark mode prints light with employer names and readable technology lists",
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
-  await page.getByLabel("Color theme").selectOption("dark");
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
   await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
   await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
-  await expect(page.getByLabel("Color theme")).toBeHidden();
+  await expect(page.getByRole("group", { name: "Color theme" })).toBeHidden();
   const jobs = page.locator("[data-timeline-wrap] article");
   for (const job of await jobs.all()) {
     await expect(job.locator("h3")).not.toHaveText("");

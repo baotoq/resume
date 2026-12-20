@@ -2,37 +2,53 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+
+const OPTIONS = [
+  { value: "system", label: "Auto", Icon: Monitor },
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "dark", label: "Dark", Icon: Moon },
+] as const;
 
 export function ThemePicker() {
-  const [theme, setTheme] = useState("system");
+  const [theme, setTheme] = useState("dark");
   useEffect(
-    () => setTheme(document.documentElement.dataset.theme ?? "system"),
+    () => setTheme(document.documentElement.dataset.theme ?? "dark"),
     [],
   );
-  const Icon = theme === "dark" ? Moon : theme === "light" ? Sun : Monitor;
+
+  const choose = (choice: string) => {
+    setTheme(choice);
+    document.documentElement.dataset.theme = choice;
+    try {
+      localStorage.setItem("theme", choice);
+    } catch {
+      // Storage may be disabled. The selection still applies to this page.
+    }
+  };
+
   return (
-    <label className="theme-picker absolute right-4 top-0 grid size-11 place-items-center rounded-full border border-border bg-card text-primary focus-within:ring-2 focus-within:ring-primary print:hidden">
-      <Icon size={19} aria-hidden="true" />
-      <select
-        aria-label="Color theme"
-        title="Color theme"
-        className="absolute inset-0 size-full cursor-pointer opacity-0"
-        value={theme}
-        onChange={(event) => {
-          const choice = event.target.value;
-          setTheme(choice);
-          document.documentElement.dataset.theme = choice;
-          try {
-            localStorage.setItem("theme", choice);
-          } catch {
-            // Storage may be disabled. The selection still applies to this page.
-          }
-        }}
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
+    <fieldset
+      aria-label="Color theme"
+      className="theme-picker inline-flex gap-0.5 self-end rounded-full border border-border bg-card p-0.5 shadow-sm sm:absolute sm:right-4 sm:top-0 print:hidden"
+    >
+      {OPTIONS.map(({ value, label, Icon }) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={theme === value}
+          onClick={() => choose(value)}
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            theme === value
+              ? "bg-primary text-primary-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <Icon size={15} aria-hidden="true" />
+          {label}
+        </button>
+      ))}
+    </fieldset>
   );
 }

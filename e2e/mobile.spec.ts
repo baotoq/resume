@@ -26,25 +26,25 @@ for (const width of [320, 390, 768]) {
   });
 }
 
-test("theme follows the system and remembers a manual choice", async ({
+test("theme defaults to dark and remembers a manual choice", async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "dark" });
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  const picker = page.getByLabel("Color theme");
+  const theme = (name: string) =>
+    page.getByRole("button", { name, exact: true });
   const body = page.locator("body");
+  await expect(theme("Dark")).toHaveAttribute("aria-pressed", "true");
   const dark = await body.evaluate(
     (node) => getComputedStyle(node).backgroundColor,
   );
-  await page.emulateMedia({ colorScheme: "light" });
+  await theme("Light").click();
   await expect(body).not.toHaveCSS("background-color", dark);
-  await picker.selectOption("dark");
-  await expect(body).toHaveCSS("background-color", dark);
-  await page.emulateMedia({ colorScheme: "dark" });
-  await picker.selectOption("light");
   await page.reload();
-  await expect(picker).toHaveValue("light");
+  await expect(theme("Light")).toHaveAttribute("aria-pressed", "true");
   await expect(body).not.toHaveCSS("background-color", dark);
-  await picker.selectOption("system");
+  await theme("Auto").click();
+  await expect(body).not.toHaveCSS("background-color", dark);
+  await page.emulateMedia({ colorScheme: "dark" });
   await expect(body).toHaveCSS("background-color", dark);
 });
