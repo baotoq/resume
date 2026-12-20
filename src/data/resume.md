@@ -13,12 +13,11 @@ experience:
     description: "JTL-Software is a leading German E-commerce software company, whose JTL-Wawi ERP powers **15,000+ online merchants** across Europe."
     logo_url: "/jtl_logo.svg"
     link: "https://www.linkedin.com/company/143905065/"
-    tech_stack: [".NET", "React", "Cosmos DB", "Redis", "Docker", "Kubernetes", "Terraform", "Azure", "GitHub", "Claude"]
+    tech_stack: [".NET", "React", "Cosmos DB", "Redis", "OpenTelemetry", "Docker", "Kubernetes", "Terraform", "Azure", "GitHub", "Claude"]
     bullets:
       - "Building an **Azure cloud platform** that hosts JTL-Wawi, the company's ERP, for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
       - "Re-architected the job engine and VM provisioning on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps, takes ready VMs from a pool and cleans up after a failed setup on its own, followed in **one trace** from start to end."
       - "Built the **provisioning agent**, a .NET Windows service on each merchant's VM that installs and updates JTL-Wawi, keeps itself up to date, and reports its health back to the platform. Added a migration path from older installer-based setups that **rolls back safely** if a step fails."
-      - "Built shared **Azure Service Bus** packages that replaced hand-written messaging code in **three services**, cutting about **1,900 lines**, with **tracing built in** so one request can be followed from service to service."
       - "Set up a **.NET Aspire** local stack that runs the platform's **three backend services** together on **Azure emulators**, with distributed tracing and an end-to-end CI job, so engineers develop and test **without touching shared Azure**."
       - "Improving **developer experience** by extending the team's **agentic GitHub workflows**: AI agents **fix failed CI checks**, build and test their own pull requests, summarize releases and keep docs current."
   - company: "CoverGo"
@@ -28,7 +27,7 @@ experience:
     description: "CoverGo is a Series A Insurtech SaaS startup (raised $17.7M) whose **no-code platform** lets insurers launch products, sell policies and handle claims without custom code."
     logo_url: "/covergo_logo.svg"
     link: "https://www.linkedin.com/company/covergo"
-    tech_stack: [".NET", "GraphQL", "Dapr", "Vue", "MongoDB", "Redis", "Docker", "Kubernetes", "FluxCD", "AWS", "GitHub", "Claude"]
+    tech_stack: [".NET", "GraphQL", "Dapr", "Vue", "MongoDB", "Redis", "OpenTelemetry", "Docker", "Kubernetes", "FluxCD", "AWS", "GitHub", "Claude"]
     bullets:
       - "Delivered **end-to-end quoting** for a multi-tenant insurance policy administration platform, from product setup to premium calculation, with scalable .NET 8 GraphQL services and Vue.js frontends."
       - "Used **Dapr** so services talked to each other through pub/sub and service calls, with **retries and tracing built in** instead of hand-written in every service."
@@ -41,7 +40,7 @@ experience:
     description: "Upmesh is a pre-Series A E-commerce SaaS startup (raised $10.5M) that lets sellers **sell on Facebook and Instagram livestreams**: viewers comment to buy, and orders are created automatically."
     logo_url: "/upmesh_logo.svg"
     link: "https://www.linkedin.com/company/upmeshlive/home"
-    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "ELK Stack", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
+    tech_stack: [".NET", "EF Core", "Go", "gRPC", "MySQL", "PostgreSQL", "Redis", "OpenTelemetry", "ELK Stack", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "GitHub"]
     images:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
@@ -73,12 +72,12 @@ experience:
     logo_url: "/nashtech-inline.svg"
     link: "https://www.linkedin.com/company/nashtech-global"
     collapsed: true
-    tech_stack: [".NET", "Dapper", "gRPC", "Vue", "PostgreSQL", "Neo4j", "Redis", "Grafana", "Docker", "Kubernetes", "Azure"]
+    tech_stack: [".NET", "Dapper", "gRPC", "Vue", "PostgreSQL", "Neo4j", "Redis", "OpenTracing", "Jaeger", "Prometheus", "Splunk", "Grafana", "Docker", "Kubernetes", "Azure"]
     bullets:
       - "Wrote a data adapter that converted records from legacy systems into the new platform's format, so both could **run side by side** during the migration."
       - "Developed the Vue.js portal on .NET REST APIs and gRPC services, used daily by the client's **legal team**."
       - "Added real-time notifications with **Azure SignalR**, so staff saw case and court updates **instantly** instead of refreshing the page."
-      - "Set up tracing with **OpenTelemetry** and dashboards in Grafana, making it much quicker to find the cause of **production issues**."
+      - "Set up distributed tracing with **OpenTracing and Jaeger**, plus Prometheus metrics and Grafana dashboards, making it much quicker to find the cause of **production issues**."
       - "Kept **90%+ code coverage** with unit and integration tests."
 skills:
   "Languages & Frameworks": "C#, ASP.NET Core, Go, TypeScript, React, Vue, GraphQL, gRPC, Dapr"
