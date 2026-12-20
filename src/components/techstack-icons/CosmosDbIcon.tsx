@@ -4,9 +4,9 @@ export function CosmosDbIcon({ size }: SizedIconProps) {
   const w = resolveSize(size);
   return (
     <svg
-      width={w}
+      width={(w * 156) / 128}
       height={w}
-      viewBox="0 0 128 128"
+      viewBox="-14 0 156 128"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -42,7 +42,7 @@ export function CosmosDbIcon({ size }: SizedIconProps) {
         x="64"
         y="128"
         textAnchor="middle"
-        fontSize="21"
+        fontSize="27"
         fontFamily="Arial, sans-serif"
         fontWeight="700"
         fill="currentColor"

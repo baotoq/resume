@@ -104,11 +104,9 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 [data-tech-stack] [fill="#244B5A"],
 [data-tech-stack] [fill="#3A4D54"],
 [data-tech-stack] [fill="#35495e"],
-[data-tech-stack] [fill="#636466"],
 [data-tech-stack] [fill="#4F372B"],
 [data-tech-stack] [fill="#4F382B"],
 [data-tech-stack] [fill="#50382B"],
-[data-tech-stack] [fill="#565656"],
 [data-tech-stack] svg:not([fill], :has([fill="#6AD7E5"])) {
   fill: var(--tech-label);
 }
@@ -124,14 +122,68 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 [data-tech-stack] [fill="#0D2192"] {
   fill: light-dark(#0d2192, #a5b4fc);
 }
-[data-tech-stack] svg[style*="fill:#326ce5"] {
-  background: radial-gradient(circle closest-side, #fff 78%, transparent 79%);
-}
 [data-tech-stack] svg[style*="fill:#0380A2"] {
   fill: light-dark(#0380a2, #61dafb) !important;
 }
 [data-tech-stack] [fill="#00618A"] {
   fill: light-dark(#00618a, #5fb0d4);
+}
+.redis-wordmark {
+  fill: light-dark(#636466, #c4c6c8);
+}
+.splunk-wordmark {
+  fill: light-dark(#000000, #ffffff);
+}
+.splunk-chevron {
+  fill: light-dark(#4f8a2a, #65a637);
+}
+.prometheus-wordmark {
+  fill: light-dark(#5f6062, #c9cacc);
+  stroke: light-dark(#5f6062, #c9cacc);
+}
+.otel-knockout {
+  fill: var(--card);
+  stroke: var(--card);
+}
+.otel-orange {
+  fill: light-dark(#b07800, #f5a800);
+}
+.otel-open {
+  fill: light-dark(#b07800, #f5a800);
+  stroke: light-dark(#b07800, #f5a800);
+}
+.otel-telemetry {
+  fill: light-dark(#425cc7, #8a9cf0);
+  stroke: light-dark(#425cc7, #8a9cf0);
+}
+.opentracing-open {
+  fill: light-dark(#0979b9, #5aa9e6);
+  stroke: light-dark(#0979b9, #5aa9e6);
+}
+.opentracing-tracing {
+  fill: light-dark(#1f86b3, #7cc3e8);
+  stroke: light-dark(#1f86b3, #7cc3e8);
+}
+.elastic-wordmark {
+  fill: light-dark(#1c1e23, #ffffff);
+}
+.mysql-sql {
+  fill: light-dark(#b87200, #e48e00);
+}
+.grafana-orange {
+  fill: light-dark(#e0560f, #ff671d);
+}
+.grpc-wordmark {
+  fill: light-dark(#008f8c, #00b0ad);
+}
+.k8s-wordmark {
+  fill: light-dark(#326ce5, #6b9cf5);
+}
+.flux-wordmark {
+  fill: light-dark(#1a1a1a, #ffffff);
+}
+.go-wordmark {
+  fill: light-dark(#007d9c, #00add8);
 }
 @media screen and (width < 40rem) {
   [data-slot="card-content"] {
