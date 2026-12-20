@@ -37,7 +37,6 @@ export function Header({ resume, email, phone }: HeaderProps) {
             phone={phone}
             github={resume.github}
             linkedin={resume.linkedin}
-            featuredCert={resume.certifications?.find((c) => c.featured)}
           />
           {resume.bio && (
             <p className="text-base leading-relaxed text-pretty">
