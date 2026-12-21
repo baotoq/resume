@@ -8,6 +8,7 @@ import {
 import { formatMonth } from "@/lib/dates";
 import type { CertificationEntry } from "@/lib/resume-schema";
 import { cn } from "@/lib/utils";
+import { UpcomingCertsToggle } from "./components/UpcomingCertsToggle";
 import { WrapRow } from "./components/WrapRow";
 
 interface CertificationsSectionProps {
@@ -148,12 +149,18 @@ function CertBadge({ entry }: { entry: CertificationEntry }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${label} (opens in new tab)`}
+            data-upcoming={entry.draft || undefined}
             className={triggerClass}
           >
             {badge}
           </a>
         ) : (
-          <button type="button" aria-label={label} className={triggerClass}>
+          <button
+            type="button"
+            aria-label={label}
+            data-upcoming={entry.draft || undefined}
+            className={triggerClass}
+          >
             {badge}
           </button>
         )}
@@ -181,6 +188,7 @@ function CategoryStrip({
       {[...groups].map(([category, entries]) => (
         <div
           key={category}
+          data-upcoming={entries.every((entry) => entry.draft) || undefined}
           className="flex flex-col items-center gap-1.5 border-l border-border px-3.5 first:border-l-transparent data-line-start:border-l-transparent"
         >
           <div className="flex flex-1 items-center gap-2">
@@ -209,12 +217,20 @@ export function CertificationsSection({
     (c) => c.issuer,
   ).values();
   const secondary = others.flat();
+  const upcoming = certifications.filter((c) => c.draft).length;
 
   return (
-    <section id="certifications" className="scroll-mt-8">
-      <h2 className="text-2xl font-semibold leading-[1.2] text-foreground mb-4">
-        Certifications
-      </h2>
+    <section
+      id="certifications"
+      data-hide-upcoming={upcoming > 0 || undefined}
+      className="scroll-mt-8"
+    >
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h2 className="text-2xl font-semibold leading-[1.2] text-foreground">
+          Certifications
+        </h2>
+        {upcoming > 0 && <UpcomingCertsToggle count={upcoming} />}
+      </div>
       <ul className="hidden print:block text-base space-y-1.5">
         {certifications
           .filter((entry) => !entry.draft)
@@ -227,7 +243,10 @@ export function CertificationsSection({
       <div className="flex flex-col gap-5 print:hidden">
         <CategoryStrip certifications={primary} />
         {secondary.length > 0 && (
-          <div className="border-t border-border pt-5">
+          <div
+            data-upcoming={secondary.every((c) => c.draft) || undefined}
+            className="border-t border-border pt-5"
+          >
             <CategoryStrip certifications={secondary} />
           </div>
         )}

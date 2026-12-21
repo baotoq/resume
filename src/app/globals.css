@@ -59,6 +59,9 @@ html[data-theme="dark"]:not([data-print]) {
 .cert-trigger {
   filter: var(--cert-edge);
 }
+#certifications[data-hide-upcoming] [data-upcoming] {
+  display: none;
+}
 html[data-theme="dark"]:not([data-print]) {
   color-scheme: dark;
 }

@@ -17,6 +17,7 @@ export function WrapRow({
     const markLineStarts = () => {
       let previousTop: number | undefined;
       for (const child of row.children) {
+        if (!(child as HTMLElement).offsetParent) continue;
         const top = (child as HTMLElement).offsetTop;
         child.toggleAttribute("data-line-start", top !== previousTop);
         previousTop = top;
@@ -25,6 +26,7 @@ export function WrapRow({
     markLineStarts();
     const observer = new ResizeObserver(markLineStarts);
     observer.observe(row);
+    for (const child of row.children) observer.observe(child);
     return () => observer.disconnect();
   }, []);
 
