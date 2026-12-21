@@ -44,7 +44,7 @@ export function CopyableEmailPill({ email }: CopyableEmailPillProps) {
               {copied ? "Copied!" : email}
             </span>
           </span>
-          <span className="print:hidden inline-flex items-center justify-center rounded-full text-muted-foreground transition-colors">
+          <span className="print:hidden inline-flex items-center justify-center rounded-full text-muted-foreground transition-colors motion-reduce:transition-none">
             {copied ? (
               <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             ) : (

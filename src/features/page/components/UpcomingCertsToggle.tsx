@@ -17,7 +17,7 @@ export function UpcomingCertsToggle({ count }: { count: number }) {
           .getElementById("certifications")
           ?.toggleAttribute("data-hide-upcoming", next);
       }}
-      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary print:hidden"
+      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition-colors motion-reduce:transition-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary print:hidden"
     >
       <Icon size={15} aria-hidden="true" />
       {hidden ? "Show" : "Hide"} upcoming ({count})

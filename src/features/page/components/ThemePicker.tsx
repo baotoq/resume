@@ -42,7 +42,7 @@ export function ThemePicker() {
           aria-pressed={theme === value}
           onClick={() => choose(value)}
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+            "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
             theme === value
               ? "bg-primary text-primary-foreground"
               : "text-muted-foreground hover:text-foreground",
