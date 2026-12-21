@@ -21,7 +21,7 @@
 /build
 /public/*.pdf
 /public/tech-stack-*.svg
-/public/cert-badges/
+/public/certifications-*.svg
 /resume-goals.pdf
 
 # misc

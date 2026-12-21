@@ -1,8 +1,8 @@
-// Export the tech stack icons (grouped in cards, one SVG) and every earned
-// certification badge (one PNG each) per theme, for embedding where the site's
-// CSS is not available (the GitHub profile README).
+// Export the tech stack icons and the earned certification badges, each grouped
+// in cards, as self-contained SVGs per theme, for embedding where the site's CSS
+// is not available (the GitHub profile README).
 import { once } from "node:events";
-import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { chromium } from "@playwright/test";
 import matter from "gray-matter";
@@ -39,11 +39,6 @@ const GROUPS = [
   ["Cloud", ["AWS", "Azure"]],
   ["Dev tools", ["Testcontainers", "GitHub", "Claude"]],
 ];
-const slugify = (name) =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 async function exportIcons({ card, border, width: rootWidth, groups, stacks }) {
   const DEFAULTS = {
@@ -188,7 +183,7 @@ async function exportIcons({ card, border, width: rootWidth, groups, stacks }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join("")}</svg>\n`;
 }
 
-async function exportCertBadges() {
+async function exportCertCard({ border, width: rootWidth }) {
   const visible = (el) =>
     el.getClientRects().length > 0 &&
     getComputedStyle(el).visibility !== "hidden";
@@ -197,7 +192,7 @@ async function exportCertBadges() {
   ].filter(visible);
   const SCALE = 2;
   const PAD = 4;
-  const badges = [];
+  const groups = new Map();
   for (const trigger of triggers) {
     const img = [...trigger.querySelectorAll("img")].find(visible);
     if (!img) continue;
@@ -221,9 +216,66 @@ async function exportCertBadges() {
       r.width * SCALE,
       r.height * SCALE,
     );
-    badges.push({ href: trigger.href, png: canvas.toDataURL("image/png") });
+    const badge = document.createElement("img");
+    badge.src = canvas.toDataURL("image/png");
+    badge.style.cssText = `display:block;width:${r.width + PAD * 2}px;height:${r.height + PAD * 2}px`;
+    const label =
+      trigger.parentElement.parentElement.querySelector("h3")?.textContent ??
+      "";
+    groups.set(label, [...(groups.get(label) ?? []), badge]);
   }
-  return badges;
+
+  const font =
+    "font:600 11px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:0.06em;text-transform:uppercase;color:var(--tech-label)";
+  const root = document.createElement("div");
+  root.style.cssText = `display:flex;flex-wrap:wrap;gap:12px;width:${rootWidth}px`;
+  for (const [label, badges] of groups) {
+    const group = document.createElement("div");
+    group.style.cssText = `border:1px solid ${border};border-radius:10px;padding:10px 10px 8px`;
+    const caption = document.createElement("div");
+    caption.textContent = label;
+    caption.style.cssText = `${font};margin:0 4px 6px;opacity:0.75`;
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center";
+    row.append(...badges);
+    group.append(caption, row);
+    root.append(group);
+  }
+  document.body.append(root);
+  await Promise.all([...root.querySelectorAll("img")].map((i) => i.decode()));
+
+  const origin = root.getBoundingClientRect();
+  const n = (v) => v.toFixed(2);
+  let width = 0;
+  let height = 0;
+  const parts = [];
+  for (const group of root.children) {
+    const r = group.getBoundingClientRect();
+    const x = r.left - origin.left;
+    const y = r.top - origin.top;
+    width = Math.max(width, x + r.width);
+    height = Math.max(height, y + r.height);
+    parts.push(
+      `<rect x="${n(x + 0.5)}" y="${n(y + 0.5)}" width="${n(r.width - 1)}" height="${n(r.height - 1)}" rx="10" fill="none" stroke="${border}"/>`,
+    );
+    const caption = group.firstChild;
+    const c = caption.getBoundingClientRect();
+    const style = getComputedStyle(caption);
+    parts.push(
+      `<text x="${n(c.left - origin.left)}" y="${n(c.top - origin.top + c.height / 2)}" dominant-baseline="central" font-family="${style.fontFamily.replaceAll('"', "'")}" font-size="${style.fontSize}" font-weight="${style.fontWeight}" letter-spacing="${style.letterSpacing}" fill="${style.color}" fill-opacity="${style.opacity}">${caption.textContent.toUpperCase()}</text>`,
+    );
+    for (const badge of group.querySelectorAll("img")) {
+      const b = badge.getBoundingClientRect();
+      parts.push(
+        `<image href="${badge.src}" x="${n(b.left - origin.left)}" y="${n(b.top - origin.top)}" width="${n(b.width)}" height="${n(b.height)}"/>`,
+      );
+    }
+  }
+  root.remove();
+
+  const w = Math.ceil(width);
+  const h = Math.ceil(height);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join("")}</svg>\n`;
 }
 
 const { data } = matter(readFileSync("src/data/resume.md", "utf8"));
@@ -233,13 +285,6 @@ const grouped = new Set(GROUPS.flatMap(([, techs]) => techs));
 for (const tech of new Set(stacks.flat())) {
   if (!grouped.has(tech)) console.log(`- ${tech}: in no group, left out`);
 }
-const certSlug = new Map(
-  (data.certifications ?? []).map((cert) => [
-    cert.url,
-    slugify(cert.abbrev ?? cert.name),
-  ]),
-);
-mkdirSync("public/cert-badges", { recursive: true });
 
 const app = next({ dev: false });
 await app.prepare();
@@ -283,13 +328,13 @@ try {
         stacks,
       }),
     };
-    for (const { href, png } of await page.evaluate(exportCertBadges)) {
-      outputs[`public/cert-badges/${certSlug.get(href)}-${scheme}.png`] =
-        Buffer.from(png.split(",")[1], "base64");
-    }
+    outputs[`public/certifications-${scheme}.svg`] = await page.evaluate(
+      exportCertCard,
+      { border, width: WIDTH },
+    );
     for (const [path, content] of Object.entries(outputs)) {
       writeFileSync(path, content);
-      if (statSync(path).size < 200) {
+      if (statSync(path).size < 1024) {
         throw new Error(`Image looks empty: ${path}`);
       }
       console.log(`✓ ${path} (${statSync(path).size} bytes)`);
