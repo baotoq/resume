@@ -171,16 +171,16 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                           </CollapsibleDetails>
                         ) : null}
                       </CollapsibleDetails>
-                      {entry.tech_stack?.length ? (
-                        <p className="hidden print:block text-sm">
-                          <strong>Technologies: </strong>
-                          {entry.tech_stack.join(", ")}
-                        </p>
-                      ) : null}
                       <TechStackIcons
-                        className="pt-2 justify-center print:hidden"
+                        className="pt-2 justify-center print:justify-start print:pt-1 print:[zoom:0.65]"
                         stack={entry.tech_stack}
                       />
+                      {entry.tech_stack?.length ? (
+                        <p className="hidden print:block text-xs text-muted-foreground">
+                          <strong>Technologies: </strong>
+                          {entry.tech_stack.join(" · ")}
+                        </p>
+                      ) : null}
                     </div>
                   </CardContent>
                 </Card>

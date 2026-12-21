@@ -503,6 +503,10 @@ body {
 [data-print] .company-logo {
   display: none;
 }
+[data-print] [data-tech-stack] {
+  align-self: flex-start;
+  padding: 0;
+}
 [data-print] article {
   break-inside: avoid;
   page-break-inside: avoid;

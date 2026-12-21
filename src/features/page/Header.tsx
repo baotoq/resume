@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { ResumeData } from "@/lib/resume-schema";
 import { ContactPillsRow } from "./components/ContactPillsRow";
 import { HighlightedBullet } from "./components/HighlightedBullet";
+import { PrintContacts } from "./components/PrintContacts";
 import { ThemePicker } from "./components/ThemePicker";
 
 interface HeaderProps {
@@ -26,13 +27,13 @@ export function Header({ resume, email, phone }: HeaderProps) {
               {resume.title}
             </p>
           </div>
-          <div className="hidden print:flex flex-wrap gap-x-4 text-sm">
-            {email && <span>{email}</span>}
-            {phone && <span>{phone}</span>}
-            {resume.website && <a href={resume.website}>{resume.website}</a>}
-            <a href={resume.github}>{resume.github}</a>
-            <a href={resume.linkedin}>{resume.linkedin}</a>
-          </div>
+          <PrintContacts
+            email={email}
+            phone={phone}
+            website={resume.website}
+            github={resume.github}
+            linkedin={resume.linkedin}
+          />
           <ContactPillsRow
             email={email}
             phone={phone}

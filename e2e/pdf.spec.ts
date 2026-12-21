@@ -73,9 +73,9 @@ test("dark mode prints light with employer names and readable technology lists",
       job.locator("p").filter({ hasText: /^Technologies:/ }),
     ).toBeVisible();
   }
-  await expect(page.locator("header")).toContainText(
-    "https://github.com/baotoq",
-  );
+  await expect(
+    page.locator("header").getByRole("link", { name: /github\.com\/baotoq/ }),
+  ).toHaveAttribute("href", "https://github.com/baotoq");
   await expect(page.locator("[data-github-stats]")).toBeHidden();
   await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
