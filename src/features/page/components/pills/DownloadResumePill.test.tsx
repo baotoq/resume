@@ -11,7 +11,7 @@ describe("DownloadResumePill", () => {
       </TooltipProvider>,
     );
     const link = screen.getByRole("link", {
-      name: /download resume as pdf/i,
+      name: /download pdf/i,
     });
     expect(link).toHaveAttribute("data-pdf-trigger");
     expect(link).toHaveAttribute("href", "/to-quoc-bao-resume.pdf");

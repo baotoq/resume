@@ -21,7 +21,7 @@ describe("ContactPillsRow", () => {
 
   it("renders the phone link without target=_blank", () => {
     render(<ContactPillsRow {...props} />);
-    const anchor = screen.getByRole("link", { name: /^phone$/i });
+    const anchor = screen.getByRole("link", { name: /^phone/i });
     expect(anchor).toHaveAttribute("href", "tel:+15555550100");
     expect(anchor).not.toHaveAttribute("target");
   });

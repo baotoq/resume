@@ -42,7 +42,7 @@ pnpm test:all    # run both unit and e2e tests
 
 `AGENTS.md` contains the shared project instructions. The skills kept in this repo live in `.agents/skills/`. Claude Code and VS Code discover those same files through links under `.claude/skills/` and `.github/skills/`.
 
-From the repo root, run `pnpm install`, `pnpm exec playwright install chromium`, and `pnpm dev`. Trust the workspace in the client so it can load the project MCP configuration.
+From the repo root, run `pnpm install`, `pnpm exec playwright install chromium webkit`, and `pnpm dev`. Trust the workspace in the client so it can load the project MCP configuration.
 
 | Client | MCP configuration |
 | --- | --- |

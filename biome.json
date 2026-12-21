@@ -19,7 +19,8 @@
       "!types/validator.ts",
       "!types/routes.d.ts",
       "!types/cache-life.d.ts",
-      "!public/**/*.svg"
+      "!public/**/*.svg",
+      "!.github/workflows/*.lock.yml"
     ]
   },
   "formatter": {

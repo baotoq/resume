@@ -20,6 +20,7 @@ type IconType = ComponentType<{
 
 interface PillLink {
   label: string;
+  name?: string;
   href: string;
   text: string;
   Icon: IconType;
@@ -40,7 +41,15 @@ export function ContactPillsRow({
 }: ContactPillsRowProps) {
   const pills: PillLink[] = [
     ...(phone
-      ? [{ label: "Phone", href: `tel:${phone}`, text: phone, Icon: Phone }]
+      ? [
+          {
+            label: "Phone",
+            name: `Phone ${phone}`,
+            href: `tel:${phone}`,
+            text: phone,
+            Icon: Phone,
+          },
+        ]
       : []),
     { label: "GitHub profile", href: github, text: "GitHub", Icon: FaGithub },
     {
@@ -66,7 +75,7 @@ export function ContactPillsRow({
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
                     href={link.href}
-                    aria-label={link.label}
+                    aria-label={link.name ?? link.label}
                   >
                     <link.Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{link.text}</span>

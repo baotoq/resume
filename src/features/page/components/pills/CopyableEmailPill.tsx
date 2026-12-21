@@ -22,7 +22,11 @@ export function CopyableEmailPill({ email }: CopyableEmailPillProps) {
         <Button
           variant="pill"
           onClick={() => copy(email)}
-          aria-label={copied ? "Email copied" : "Copy email to clipboard"}
+          aria-label={
+            copied
+              ? "Copied! Email copied"
+              : `${email}, copy email to clipboard`
+          }
           className="max-w-full cursor-pointer"
         >
           <Mail className="h-3.5 w-3.5" aria-hidden="true" />

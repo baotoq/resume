@@ -21,6 +21,21 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
     },
+    {
+      name: "iphone-12",
+      use: { ...devices["iPhone 12"] },
+      testMatch: /(a11y|visual)\.spec\.ts/,
+    },
+    {
+      name: "iphone-15-pro-max",
+      use: { ...devices["iPhone 15 Pro Max"] },
+      testMatch: /(a11y|visual)\.spec\.ts/,
+    },
+    {
+      name: "ipad",
+      use: { ...devices["iPad Pro 11"] },
+      testMatch: /(a11y|visual)\.spec\.ts/,
+    },
   ],
   webServer: {
     command: isCI ? "pnpm start" : "pnpm run dev",

@@ -47,10 +47,10 @@ describe("Header (data contract)", () => {
 
   it("shows the phone link only when a phone is provided", () => {
     const { rerender } = render(<Header resume={resume} email="" phone="" />);
-    expect(screen.queryByRole("link", { name: "Phone" })).toBeNull();
+    expect(screen.queryByRole("link", { name: /^phone/i })).toBeNull();
 
     rerender(<Header resume={resume} email="" phone="+123456789" />);
-    expect(screen.getByRole("link", { name: "Phone" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^phone/i })).toHaveAttribute(
       "href",
       "tel:+123456789",
     );

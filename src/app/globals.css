@@ -20,7 +20,7 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: light-dark(oklch(0.97 0 0), #242e38);
-  --muted-foreground: light-dark(oklch(0.556 0 0), #b2becd);
+  --muted-foreground: light-dark(oklch(0.52 0 0), #b2becd);
   --accent: light-dark(oklch(0.97 0 0), #283540);
   --accent-foreground: light-dark(oklch(0.205 0 0), #f5f7fa);
   --destructive: oklch(0.577 0.245 27.325);

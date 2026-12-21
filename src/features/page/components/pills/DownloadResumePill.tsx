@@ -13,12 +13,7 @@ export function DownloadResumePill() {
     <Tooltip>
       <TooltipTrigger asChild>
         <Button asChild variant="pill">
-          <a
-            href="/to-quoc-bao-resume.pdf"
-            download
-            aria-label="Download resume as PDF"
-            data-pdf-trigger
-          >
+          <a href="/to-quoc-bao-resume.pdf" download data-pdf-trigger>
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Download PDF</span>
           </a>

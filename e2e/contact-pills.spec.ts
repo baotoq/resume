@@ -32,7 +32,7 @@ test.describe("contact pills row", () => {
       page.getByRole("link", { name: "LinkedIn profile" }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Download resume as PDF" }),
+      page.getByRole("link", { name: "Download PDF" }),
     ).toBeVisible();
 
     expect(consoleErrors, consoleErrors.join("\n")).toEqual([]);
@@ -136,7 +136,7 @@ test.describe("contact pills row", () => {
     await page.goto("/");
 
     const downloadLink = page.getByRole("link", {
-      name: "Download resume as PDF",
+      name: "Download PDF",
     });
     await expect(downloadLink).toHaveAttribute(
       "href",
@@ -151,7 +151,7 @@ test.describe("contact pills row", () => {
     // Arrange
     await page.goto("/");
     const href = await page
-      .getByRole("link", { name: "Download resume as PDF" })
+      .getByRole("link", { name: "Download PDF" })
       .getAttribute("href");
 
     // Act

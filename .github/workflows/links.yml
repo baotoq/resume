@@ -1,0 +1,23 @@
+name: links
+on:
+  schedule:
+    - cron: "17 3 1,15 * *"
+  workflow_dispatch:
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn answers bots with status 999, so its links cannot be checked.
+          args: >-
+            --no-progress
+            --exclude-loopback
+            --exclude '^https://(www\.)?linkedin\.com'
+            --accept '200..=299,429'
+            src/data/resume.md README.md
