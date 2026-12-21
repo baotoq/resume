@@ -6,6 +6,7 @@ import { chromium } from "@playwright/test";
 import next from "next";
 import { PRINT_MODE_ATTRIBUTE } from "../src/lib/print-mode.ts";
 
+const goals = process.argv.includes("--goals");
 const app = next({ dev: false });
 await app.prepare();
 const server = createServer(app.getRequestHandler());
@@ -39,13 +40,23 @@ try {
     return document.documentElement.hasAttribute(attribute);
   }, PRINT_MODE_ATTRIBUTE);
   await page.evaluate(() => document.fonts.ready);
+  if (goals) {
+    await page.evaluate(() =>
+      document.documentElement.setAttribute("data-print-goals", ""),
+    );
+  }
 
   const common = {
     printBackground: true,
     preferCSSPageSize: false,
     margin: { top: "12mm", right: "12mm", bottom: "12mm", left: "12mm" },
   };
-  const targets = [{ format: "A4", path: "public/to-quoc-bao-resume.pdf" }];
+  const targets = [
+    {
+      format: "A4",
+      path: goals ? "resume-goals.pdf" : "public/to-quoc-bao-resume.pdf",
+    },
+  ];
 
   for (const t of targets) {
     await page.pdf({ ...common, ...t });

@@ -207,6 +207,93 @@ function CategoryStrip({
   );
 }
 
+function PrintCertList({
+  certifications,
+}: {
+  certifications: CertificationEntry[];
+}) {
+  return (
+    <ul
+      data-slot="card"
+      data-print-main
+      className="hidden grid-cols-3 gap-x-4 rounded-2xl px-6 text-base print:grid"
+    >
+      {certifications.map((entry) => (
+        <li key={entry.name}>
+          <a
+            href={entry.url}
+            className="flex items-center gap-2 text-inherit no-underline"
+          >
+            <CertLogo entry={entry} className="h-[26px] w-[26px]" />
+            <div className="leading-tight">
+              <div>
+                <strong>{entry.abbrev ?? entry.name}</strong>{" "}
+                <span className="text-muted-foreground">
+                  · {validity(entry)}
+                </span>
+              </div>
+              {entry.abbrev && (
+                <div className="text-[0.9em] text-muted-foreground">
+                  {fullName(entry)}
+                </div>
+              )}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PrintGoals({
+  certifications,
+}: {
+  certifications: CertificationEntry[];
+}) {
+  const groups = Map.groupBy(certifications, (c) => c.category ?? "");
+  return (
+    <div
+      data-slot="card"
+      data-goals-list
+      className="hidden flex-wrap gap-1 rounded-2xl px-3 text-base"
+    >
+      {[...groups].map(([category, entries]) => (
+        <div
+          key={category}
+          className="flex flex-col gap-1 rounded-lg bg-muted px-1.5 py-1.5"
+        >
+          <span className="text-[0.7rem] font-medium uppercase tracking-wider text-muted-foreground">
+            {category}
+          </span>
+          <div className="flex flex-wrap gap-x-2 gap-y-1 text-[0.9em]">
+            {entries.map((entry) => (
+              <a
+                key={entry.name}
+                href={entry.url}
+                className={cn(
+                  "inline-flex items-center gap-1 no-underline",
+                  entry.draft ? "text-muted-foreground" : "text-inherit",
+                )}
+              >
+                <CertLogo
+                  entry={entry}
+                  className={cn(
+                    "h-[18px] w-[18px]",
+                    entry.draft && "grayscale",
+                  )}
+                />
+                <span className={entry.draft ? undefined : "font-bold"}>
+                  {entry.abbrev ?? entry.name}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function CertificationsSection({
   certifications,
 }: CertificationsSectionProps) {
@@ -231,31 +318,8 @@ export function CertificationsSection({
         </h2>
         {upcoming > 0 && <UpcomingCertsToggle count={upcoming} />}
       </div>
-      <ul
-        data-slot="card"
-        className="hidden rounded-2xl px-6 text-base print:grid print:grid-cols-2 print:gap-x-6"
-      >
-        {certifications
-          .filter((entry) => !entry.draft)
-          .map((entry) => (
-            <li key={entry.name} className="flex items-center gap-2.5">
-              <CertLogo entry={entry} className="h-[30px] w-[30px]" />
-              <div className="leading-tight">
-                <div>
-                  <strong>{entry.abbrev ?? entry.name}</strong>{" "}
-                  <span className="text-muted-foreground">
-                    · {validity(entry)}
-                  </span>
-                </div>
-                {entry.abbrev && (
-                  <div className="text-[0.9em] text-muted-foreground">
-                    {fullName(entry)}
-                  </div>
-                )}
-              </div>
-            </li>
-          ))}
-      </ul>
+      <PrintCertList certifications={certifications.filter((c) => !c.draft)} />
+      {upcoming > 0 && <PrintGoals certifications={certifications} />}
       <div className="flex flex-col gap-5 print:hidden">
         <CategoryStrip certifications={primary} />
         {secondary.length > 0 && (

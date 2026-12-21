@@ -20,6 +20,7 @@
 # production
 /build
 /public/*.pdf
+/resume-goals.pdf
 
 # misc
 .DS_Store

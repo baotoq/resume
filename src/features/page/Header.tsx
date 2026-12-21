@@ -29,6 +29,7 @@ export function Header({ resume, email, phone }: HeaderProps) {
           <div className="hidden print:flex flex-wrap gap-x-4 text-sm">
             {email && <span>{email}</span>}
             {phone && <span>{phone}</span>}
+            {resume.website && <a href={resume.website}>{resume.website}</a>}
             <a href={resume.github}>{resume.github}</a>
             <a href={resume.linkedin}>{resume.linkedin}</a>
           </div>

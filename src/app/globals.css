@@ -62,6 +62,12 @@ html[data-theme="dark"]:not([data-print]) {
 #certifications[data-hide-upcoming] [data-upcoming] {
   display: none;
 }
+html[data-print][data-print-goals] [data-print-main] {
+  display: none;
+}
+html[data-print][data-print-goals] [data-goals-list] {
+  display: flex;
+}
 html[data-theme="dark"]:not([data-print]) {
   color-scheme: dark;
 }

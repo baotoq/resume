@@ -17,7 +17,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:all": "pnpm run test && pnpm run test:e2e",
-    "build:pdf": "node scripts/build-pdf.mjs"
+    "build:pdf": "node scripts/build-pdf.mjs",
+    "build:pdf:goals": "node scripts/build-pdf.mjs --goals"
   },
   "lint-staged": {
     "*.{js,ts,jsx,tsx,json,css}": [
