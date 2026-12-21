@@ -231,12 +231,28 @@ export function CertificationsSection({
         </h2>
         {upcoming > 0 && <UpcomingCertsToggle count={upcoming} />}
       </div>
-      <ul className="hidden print:block text-base space-y-1.5">
+      <ul
+        data-slot="card"
+        className="hidden rounded-2xl px-6 text-base print:grid print:grid-cols-2 print:gap-x-6"
+      >
         {certifications
           .filter((entry) => !entry.draft)
           .map((entry) => (
-            <li key={entry.name}>
-              <strong>{entry.name}</strong> — {entry.issuer} · {validity(entry)}
+            <li key={entry.name} className="flex items-center gap-2.5">
+              <CertLogo entry={entry} className="h-[30px] w-[30px]" />
+              <div className="leading-tight">
+                <div>
+                  <strong>{entry.abbrev ?? entry.name}</strong>{" "}
+                  <span className="text-muted-foreground">
+                    · {validity(entry)}
+                  </span>
+                </div>
+                {entry.abbrev && (
+                  <div className="text-[0.9em] text-muted-foreground">
+                    {fullName(entry)}
+                  </div>
+                )}
+              </div>
             </li>
           ))}
       </ul>
