@@ -172,11 +172,11 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                         ) : null}
                       </CollapsibleDetails>
                       <TechStackIcons
-                        className="pt-2 justify-center print:justify-start print:pt-1 print:[zoom:0.65]"
+                        className="pt-2 justify-center print:justify-start print:pt-0 print:[zoom:0.5]"
                         stack={entry.tech_stack}
                       />
                       {entry.tech_stack?.length ? (
-                        <p className="hidden print:block text-xs text-muted-foreground">
+                        <p className="hidden print:block print:-mt-1.5 text-xs text-muted-foreground">
                           <strong>Technologies: </strong>
                           {entry.tech_stack.join(" · ")}
                         </p>
