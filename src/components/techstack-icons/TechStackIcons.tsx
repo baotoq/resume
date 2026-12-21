@@ -39,6 +39,7 @@ import { PrometheusIcon } from "./PrometheusIcon";
 import { RabbitMqIcon } from "./RabbitMqIcon";
 import { RedisIcon } from "./RedisIcon";
 import { SplunkIcon } from "./SplunkIcon";
+import { TestcontainersIcon } from "./TestcontainersIcon";
 import { TooltipWrapper } from "./TooltipWrapper";
 import { VueIcon } from "./VueIcon";
 
@@ -89,6 +90,7 @@ const TECH_ICON_MAP: Record<string, IconComponent> = {
   "cosmos db": CosmosDbIcon,
   opensearch: OpenSearchIcon,
   rabbitmq: RabbitMqIcon,
+  testcontainers: TestcontainersIcon,
   opentelemetry: OpenTelemetryIcon,
   opentracing: OpenTracingIcon,
   jaeger: JaegerIcon,
@@ -110,9 +112,6 @@ const ICON_SIDE_TRIM: Record<string, [number, number]> = {
   vue: [3.2, 3],
   kubernetes: [4, 4],
   azure: [3, 3],
-  fluxcd: [8.8, 8.8],
-  go: [8.5, 8.5],
-  dapper: [6.3, 5.6],
   grpc: [2.6, 1.9],
   "cosmos db": [0.7, 0.7],
   redis: [1.7, 1.7],

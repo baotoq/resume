@@ -4,9 +4,9 @@ export function FluxCDIcon({ size }: SizedIconProps) {
   const w = resolveSize(size);
   return (
     <svg
-      width={w}
+      width={(w * 71.68) / 128}
       height={w}
-      viewBox="0 0 128 128"
+      viewBox="28.16 0 71.68 128"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >

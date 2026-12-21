@@ -168,6 +168,10 @@ html[data-theme="dark"]:not([data-print]) .logo-dark {
 .splunk-chevron {
   fill: light-dark(#4f8a2a, #65a637);
 }
+.testcontainers-ink {
+  fill: light-dark(#361e5b, #d8cff0);
+}
+
 .rabbitmq-orange {
   fill: light-dark(#e05a00, #ff6600);
 }

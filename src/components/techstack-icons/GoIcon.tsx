@@ -6,9 +6,9 @@ export function GoIcon({ size }: SizedIconProps) {
   const id = useId();
   return (
     <svg
-      width={w}
+      width={(w * 73.6) / 128}
       height={w}
-      viewBox="0 0 128 128"
+      viewBox="27.2 0 73.6 128"
       xmlns="http://www.w3.org/2000/svg"
     >
       <title>Go</title>
