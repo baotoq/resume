@@ -231,12 +231,14 @@ async function exportCertCard({ border, width: rootWidth }) {
   root.style.cssText = `display:flex;flex-wrap:wrap;gap:12px;width:${rootWidth}px`;
   for (const [label, badges] of groups) {
     const group = document.createElement("div");
-    group.style.cssText = `border:1px solid ${border};border-radius:10px;padding:10px 10px 8px`;
+    group.style.cssText = `display:flex;flex-direction:column;border:1px solid ${border};border-radius:10px;padding:10px 10px 8px`;
     const caption = document.createElement("div");
     caption.textContent = label;
     caption.style.cssText = `${font};margin:0 4px 6px;opacity:0.75`;
     const row = document.createElement("div");
-    row.style.cssText = "display:flex;align-items:center";
+    // Cards in a row share the tallest card's height: center the badges in it.
+    row.style.cssText =
+      "display:flex;flex:1;align-items:center;justify-content:center";
     row.append(...badges);
     group.append(caption, row);
     root.append(group);
