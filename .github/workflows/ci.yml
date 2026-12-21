@@ -59,6 +59,7 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
       - run: pnpm run build
       - run: pnpm run build:pdf
+      - run: pnpm run build:readme
       - name: Run E2E
         run: pnpm run test:e2e
       - name: Upload Playwright report

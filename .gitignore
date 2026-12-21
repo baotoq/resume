@@ -20,6 +20,8 @@
 # production
 /build
 /public/*.pdf
+/public/tech-stack-*.svg
+/public/cert-badges/
 /resume-goals.pdf
 
 # misc

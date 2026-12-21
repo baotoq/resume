@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm run build && pnpm run build:pdf"
+  "buildCommand": "pnpm run build && pnpm run build:pdf && pnpm run build:readme"
 }

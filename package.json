@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "test:all": "pnpm run test && pnpm run test:e2e",
     "build:pdf": "node scripts/build-pdf.mjs",
-    "build:pdf:goals": "node scripts/build-pdf.mjs --goals"
+    "build:pdf:goals": "node scripts/build-pdf.mjs --goals",
+    "build:readme": "node scripts/build-readme-images.mjs"
   },
   "lint-staged": {
     "*.{js,ts,jsx,tsx,json,css}": [
