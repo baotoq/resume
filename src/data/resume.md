@@ -10,16 +10,16 @@ experience:
     role: "Senior Software Engineer"
     startDate: "2026-09"
     endDate: null
-    description: "JTL-Software is a leading German E-commerce software company, whose JTL-Wawi ERP powers **15,000+ online merchants** across Europe."
+    description: "JTL-Software is a German e-commerce software company. Its ERP, JTL-Wawi, is used by **15,000+ online merchants** across Europe."
     logo_url: "/jtl_logo.svg"
     link: "https://www.linkedin.com/company/143905065/"
     tech_stack: [".NET", "React", "Azure Service Bus", "Cosmos DB", "Redis", "OpenTelemetry", "Docker", "Kubernetes", "Terraform", "Azure", "Testcontainers", "GitHub", "Claude"]
     bullets:
-      - "Building an **Azure cloud platform** that hosts JTL-Wawi, the company's ERP, for merchants, with an admin portal where the support team sets up new merchants, rolls out updates, starts backups and checks job logs."
-      - "Re-architected the job engine and VM provisioning on **Azure Durable Task Scheduler** with Terraform, turning merchant onboarding into a **self-healing workflow** that survives crashes, retries failed steps, takes ready VMs from a pool and cleans up after a failed setup on its own, followed in **one trace** from start to end."
-      - "Built the **provisioning agent**, a .NET Windows service on each merchant's VM that installs and updates JTL-Wawi, keeps itself up to date, and reports its health back to the platform. Added a migration path from older installer-based setups that **rolls back safely** if a step fails."
-      - "Set up a **.NET Aspire** local stack that runs the platform's **three backend services** together on **Azure emulators**, with distributed tracing and an end-to-end CI job, so engineers develop and test **without touching shared Azure**."
-      - "Improving **developer experience** by extending the team's **agentic GitHub workflows**: AI agents **fix failed CI checks**, build and test their own pull requests, summarize releases and keep docs current."
+      - "Working on the **.NET backend** of the platform that hosts JTL-Wawi for merchants on Azure, including the API behind the support team's admin portal."
+      - "Moved background jobs and the VM setup workflow to **Azure Durable Task Scheduler**, so merchant onboarding resumes after a restart, retries failed steps and cleans up if setup fails."
+      - "Contributing to the **provisioning agent**, a .NET Windows service on each merchant's VM: update handling, status reports, and a migration from older installer-based setups with rollback."
+      - "Set up a **.NET Aspire** project that runs the platform's three backend services locally against Azure emulators."
+      - "Added **AI-assisted GitHub workflows** that explain or fix failed CI checks and summarize releases."
   - company: "CoverGo"
     role: "Senior Software Engineer"
     startDate: "2025-02"
