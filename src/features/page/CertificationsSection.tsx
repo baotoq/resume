@@ -312,7 +312,7 @@ export function CertificationsSection({
       data-hide-upcoming={upcoming > 0 || undefined}
       className="scroll-mt-8"
     >
-      <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="mb-4 flex items-start justify-between gap-4">
         <h2 className="text-2xl font-semibold leading-[1.2] text-foreground">
           Certifications
         </h2>

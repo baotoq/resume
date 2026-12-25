@@ -10,6 +10,7 @@ export function UpcomingCertsToggle({ count }: { count: number }) {
     <button
       type="button"
       aria-pressed={hidden}
+      aria-label={`${hidden ? "Show" : "Hide"} upcoming (${count})`}
       onClick={() => {
         const next = !hidden;
         setHidden(next);
@@ -17,10 +18,9 @@ export function UpcomingCertsToggle({ count }: { count: number }) {
           .getElementById("certifications")
           ?.toggleAttribute("data-hide-upcoming", next);
       }}
-      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground shadow-sm transition-colors motion-reduce:transition-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary print:hidden"
+      className="-mr-1.5 inline-flex size-7 items-center justify-center rounded-full text-muted-foreground opacity-30 transition-opacity motion-reduce:transition-none hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary print:hidden"
     >
-      <Icon size={15} aria-hidden="true" />
-      {hidden ? "Show" : "Hide"} upcoming ({count})
+      <Icon size={14} aria-hidden="true" />
     </button>
   );
 }
