@@ -3,12 +3,13 @@ import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { encrypt } from "@/lib/service-map";
-import { GET, POST } from "./route";
+import { encrypt } from "@/lib/diagrams";
+import { GET } from "./[name]/route";
+import { POST } from "./route";
 
 vi.mock("node:fs/promises", () => ({ readFile: vi.fn() }));
 
-const URL = "http://localhost/api/service-map";
+const URL = "http://localhost/api/diagrams";
 const IMAGE = Buffer.from("diagram");
 const KEY = randomBytes(32);
 
@@ -20,10 +21,12 @@ const login = (password: string) =>
     }),
   );
 
-const view = (cookie = "") =>
-  GET(new NextRequest(URL, { headers: { cookie } }));
+const view = (cookie = "", name = "service-map") =>
+  GET(new NextRequest(`${URL}/${name}`, { headers: { cookie } }), {
+    params: Promise.resolve({ name }),
+  });
 
-describe("/api/service-map", () => {
+describe("/api/diagrams", () => {
   beforeEach(() => {
     vi.stubEnv("SERVICE_MAP_KEY", KEY.toString("hex"));
     vi.stubEnv("SERVICE_MAP_PASSWORD", "open sesame");
@@ -53,7 +56,7 @@ describe("/api/service-map", () => {
     expect(response.headers.get("set-cookie")).toBeNull();
   });
 
-  it.each(["", "service-map=9999999999999.forged"])(
+  it.each(["", "diagrams=9999999999999.forged"])(
     "hides the image for cookie '%s'",
     async (cookie) => {
       // Arrange & Act
@@ -75,6 +78,18 @@ describe("/api/service-map", () => {
 
     // Assert
     expect(response.status).toBe(401);
+  });
+
+  it("returns 404 for a name that is not a diagram", async () => {
+    // Arrange
+    const loggedIn = await login("open sesame");
+    const cookie = loggedIn.headers.get("set-cookie")?.split(";")[0];
+
+    // Act
+    const response = await view(cookie, "../resume");
+
+    // Assert
+    expect(response.status).toBe(404);
   });
 
   it("is unavailable without secrets", async () => {

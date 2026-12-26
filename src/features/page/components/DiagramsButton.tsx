@@ -9,15 +9,16 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import type { ExperienceDiagram } from "@/lib/resume-schema";
+import type { ExperienceDiagrams } from "@/lib/resume-schema";
 import { ImageLightbox } from "./ImageLightbox";
 
-export function DiagramButton({ label, src, alt }: ExperienceDiagram) {
+export function DiagramsButton({ label, images }: ExperienceDiagrams) {
   const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
   const [unlocked, setUnlocked] = useState(false);
   const [error, unlock, pending] = useActionState(
     async (_previous: string | null, form: FormData) => {
-      const response = await fetch(src, {
+      const response = await fetch("/api/diagrams", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: form.get("password") }),
@@ -28,7 +29,7 @@ export function DiagramButton({ label, src, alt }: ExperienceDiagram) {
       }
       return response?.status === 401
         ? "Wrong password. Try again."
-        : "The diagram is not available right now.";
+        : "The diagrams are not available right now.";
     },
     null,
   );
@@ -47,11 +48,11 @@ export function DiagramButton({ label, src, alt }: ExperienceDiagram) {
 
       {unlocked ? (
         <ImageLightbox
-          images={[src]}
-          alt={alt}
+          images={images.map((image) => image.src)}
+          alts={images.map((image) => image.alt)}
           fullSizeLink
-          index={0}
-          onIndexChange={() => {}}
+          index={index}
+          onIndexChange={setIndex}
           open={open}
           onOpenChange={setOpen}
         />
@@ -60,7 +61,7 @@ export function DiagramButton({ label, src, alt }: ExperienceDiagram) {
           <DialogContent className="sm:max-w-sm">
             <DialogTitle>{label}</DialogTitle>
             <DialogDescription>
-              This diagram is private. Ask me for the password.
+              These diagrams are private. Ask me for the password.
             </DialogDescription>
             <form action={unlock} className="flex flex-col gap-3">
               <label
@@ -90,7 +91,7 @@ export function DiagramButton({ label, src, alt }: ExperienceDiagram) {
                 </p>
               )}
               <Button type="submit" className="h-11" disabled={pending}>
-                {pending ? "Checking…" : "Show diagram"}
+                {pending ? "Checking…" : "Show diagrams"}
               </Button>
             </form>
           </DialogContent>

@@ -45,10 +45,13 @@ experience:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
       - "/upmesh/3.png"
-    diagram:
-      label: "View service map"
-      src: "/api/service-map"
-      alt: "Upmesh service map"
+    diagrams:
+      label: "View architecture diagrams"
+      images:
+        - src: "/api/diagrams/comments-to-carts"
+          alt: "Upmesh comments-to-carts flow"
+        - src: "/api/diagrams/service-map"
+          alt: "Upmesh service map"
     bullets:
       - "Built **.NET** and **Golang** services for the **comments-to-carts** engine, handling **10k+ comments/sec** during flash-sale livestreams: spotting products in Facebook comments, adding them to the buyer's cart and replying within seconds."
       - "Integrated **Stripe** payments and 3rd-party shipping partners into the checkout flow, so buyers could **pay with a card in a few taps** right after commenting."

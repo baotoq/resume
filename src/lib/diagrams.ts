@@ -10,14 +10,16 @@ import {
 const IV_BYTES = 12;
 const TAG_BYTES = 16;
 
+export const SESSION_COOKIE = "diagrams";
+
 export const SESSION_SECONDS = 12 * 60 * 60;
 
-export interface ServiceMapSecrets {
+export interface DiagramSecrets {
   key: Buffer;
   password: string;
 }
 
-export function readSecrets(): ServiceMapSecrets | null {
+export function readSecrets(): DiagramSecrets | null {
   const key = Buffer.from(process.env.SERVICE_MAP_KEY ?? "", "hex");
   const password = process.env.SERVICE_MAP_PASSWORD ?? "";
   return key.length === 32 && password ? { key, password } : null;
@@ -51,25 +53,25 @@ function sameText(a: string, b: string): boolean {
 
 export function isPasswordCorrect(
   input: string,
-  { password }: ServiceMapSecrets,
+  { password }: DiagramSecrets,
 ): boolean {
   return sameText(input, password);
 }
 
-function sign(expiresAt: number, { key, password }: ServiceMapSecrets): string {
+function sign(expiresAt: number, { key, password }: DiagramSecrets): string {
   return createHmac("sha256", key)
     .update(`${expiresAt}:${password}`)
     .digest("hex");
 }
 
-export function createSession(secrets: ServiceMapSecrets): string {
+export function createSession(secrets: DiagramSecrets): string {
   const expiresAt = Date.now() + SESSION_SECONDS * 1000;
   return `${expiresAt}.${sign(expiresAt, secrets)}`;
 }
 
 export function isSessionValid(
   session: string | undefined,
-  secrets: ServiceMapSecrets,
+  secrets: DiagramSecrets,
 ): boolean {
   const [expiresAt, signature] = (session ?? "").split(".");
   return (

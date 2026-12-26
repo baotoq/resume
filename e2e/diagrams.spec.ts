@@ -5,10 +5,8 @@ const PIXEL = Buffer.from(
   "base64",
 );
 
-test("shows the service map only after the correct password", async ({
-  page,
-}) => {
-  await page.route("**/api/service-map", (route) => {
+test("shows the diagrams only after the correct password", async ({ page }) => {
+  await page.route(/\/api\/diagrams/, (route) => {
     const request = route.request();
     if (request.method() === "GET") {
       return route.fulfill({ contentType: "image/png", body: PIXEL });
@@ -17,16 +15,23 @@ test("shows the service map only after the correct password", async ({
     return route.fulfill({ status: correct ? 204 : 401 });
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "View service map" }).click();
+  await page
+    .getByRole("button", { name: "View architecture diagrams" })
+    .click();
   const dialog = page.getByRole("dialog");
 
   await dialog.getByLabel("Password").fill("wrong");
-  await dialog.getByRole("button", { name: "Show diagram" }).click();
+  await dialog.getByRole("button", { name: "Show diagrams" }).click();
   await expect(dialog.getByRole("alert")).toHaveText(/Wrong password/);
   await expect(dialog.getByRole("img")).toHaveCount(0);
 
   await dialog.getByLabel("Password").fill("open sesame");
-  await dialog.getByRole("button", { name: "Show diagram" }).click();
+  await dialog.getByRole("button", { name: "Show diagrams" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "Upmesh comments-to-carts flow" }),
+  ).toBeVisible();
+
+  await dialog.getByRole("button", { name: "Next image" }).click();
   await expect(
     dialog.getByRole("img", { name: "Upmesh service map" }),
   ).toBeVisible();

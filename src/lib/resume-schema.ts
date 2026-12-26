@@ -2,11 +2,14 @@ import { z } from "zod";
 
 const yearMonth = z.string().regex(/^\d{4}-\d{2}$/, "expected YYYY-MM");
 
-export const ExperienceDiagramSchema = z
+export const ExperienceDiagramsSchema = z
   .object({
     label: z.string().min(1),
-    src: z.string().min(1),
-    alt: z.string().min(1),
+    images: z
+      .array(
+        z.object({ src: z.string().min(1), alt: z.string().min(1) }).strict(),
+      )
+      .min(1),
   })
   .strict();
 
@@ -22,7 +25,7 @@ export const ExperienceEntrySchema = z
     link: z.string().min(1),
     tech_stack: z.array(z.string()).optional(),
     images: z.array(z.string().min(1)).optional(),
-    diagram: ExperienceDiagramSchema.optional(),
+    diagrams: ExperienceDiagramsSchema.optional(),
     collapsed: z.boolean().optional(),
   })
   .strict();
@@ -77,7 +80,7 @@ export const ResumeSchema = z
   .strict();
 
 export type ResumeData = z.infer<typeof ResumeSchema>;
-export type ExperienceDiagram = z.infer<typeof ExperienceDiagramSchema>;
+export type ExperienceDiagrams = z.infer<typeof ExperienceDiagramsSchema>;
 export type ExperienceEntry = z.infer<typeof ExperienceEntrySchema>;
 export type EducationEntry = z.infer<typeof EducationEntrySchema>;
 export type CertificationEntry = z.infer<typeof CertificationEntrySchema>;

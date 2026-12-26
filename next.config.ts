@@ -14,7 +14,7 @@ const scriptSrc = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
   outputFileTracingIncludes: {
-    "/api/service-map": ["./src/data/service-map.png.enc"],
+    "/api/diagrams/*": ["./src/data/diagrams/*.enc"],
   },
   async rewrites() {
     return process.env.LOCAL_GITHUB_STATS === "1"

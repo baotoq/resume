@@ -18,7 +18,7 @@ import {
 
 interface ImageLightboxProps {
   images: string[];
-  alt?: string;
+  alts?: string[];
   fullSizeLink?: boolean;
   index: number;
   onIndexChange: (index: number) => void;
@@ -28,7 +28,7 @@ interface ImageLightboxProps {
 
 export function ImageLightbox({
   images,
-  alt,
+  alts,
   fullSizeLink,
   index,
   onIndexChange,
@@ -104,7 +104,9 @@ export function ImageLightbox({
         )}
 
         {images.length > 1 && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 px-3 py-1 rounded-full bg-black/50 text-white text-sm">
+          <div
+            className={`absolute left-1/2 -translate-x-1/2 z-50 px-3 py-1 rounded-full bg-black/50 text-white text-sm ${fullSizeLink ? "top-6" : "bottom-4"}`}
+          >
             {index + 1} / {images.length}
           </div>
         )}
@@ -120,7 +122,9 @@ export function ImageLightbox({
             <div className="relative w-full h-full max-h-[95vh]">
               <Image
                 src={images[index]}
-                alt={alt ?? `Screenshot ${index + 1} of ${images.length}`}
+                alt={
+                  alts?.[index] ?? `Screenshot ${index + 1} of ${images.length}`
+                }
                 fill
                 className="object-contain"
                 sizes="95vw"

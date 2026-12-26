@@ -79,16 +79,16 @@ To update job experience, education, or bio, modify the YAML frontmatter inside 
 2. Add a new component in `src/components/company-logos/` or reference the URL directly in the YAML `logo_url` field (such as in Education entries).
 3. If using an SVG component, register it in the `COMPANY_LOGO_MAP` inside `src/components/company-logos/LogoImage.tsx` (the key must exactly match the `company` string from your resume data). If it's not registered, the component will fall back to using a standard `<img src={logo_url} />`.
 
-## Private service map
+## Private diagrams
 
-The Upmesh card has a button that opens a password-protected diagram. The repo only holds an encrypted copy (`src/data/service-map.png.enc`, AES-256-GCM). `POST /api/service-map` checks the password and sets a signed, HTTP-only cookie for 12 hours; `GET /api/service-map` decrypts the image for a valid cookie.
+The Upmesh card has a button that opens password-protected diagrams. The repo only holds encrypted copies (`src/data/diagrams/*.png.enc`, AES-256-GCM). `POST /api/diagrams` checks the password and sets a signed, HTTP-only cookie for 12 hours; `GET /api/diagrams/<name>` decrypts the image for a valid cookie.
 
-Set these in Vercel for deployments and in `.env.local` for local use. Without them the button shows "not available".
+Set these in Vercel for deployments and in `.env.local` for local use. Without them the dialog says the diagrams are not available.
 
 - `SERVICE_MAP_KEY`: 64 hex characters, from `openssl rand -hex 32`
 - `SERVICE_MAP_PASSWORD`: the password you give to people. Use a long random one, as the API does not limit attempts.
 
-To replace the diagram or the key, run `pnpm encrypt:service-map <image.png>` and commit the encrypted file. Never commit the original image.
+To add or replace a diagram, run `pnpm encrypt:diagram <name>.png` and commit the encrypted file. A new one also needs its name in `NameSchema` (`src/app/api/diagrams/[name]/route.ts`) and an entry under `diagrams` in `resume.md`. A new key means encrypting every diagram again. Never commit the original images.
 
 ## GitHub activity
 

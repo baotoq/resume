@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { computeDuration, formatDateRange, isOngoing } from "@/lib/dates";
 import type { ExperienceEntry } from "@/lib/resume-schema";
-import { DiagramButton } from "./components/DiagramButton";
+import { DiagramsButton } from "./components/DiagramsButton";
 import { ExperienceImageGallery } from "./components/ExperienceImageGallery";
 import { HighlightedBullet } from "./components/HighlightedBullet";
 
@@ -162,7 +162,9 @@ export function WorkExperience({ experience }: WorkExperienceProps) {
                             </li>
                           ))}
                         </ul>
-                        {entry.diagram && <DiagramButton {...entry.diagram} />}
+                        {entry.diagrams && (
+                          <DiagramsButton {...entry.diagrams} />
+                        )}
                         {entry.images?.length ? (
                           <CollapsibleDetails
                             collapsed
