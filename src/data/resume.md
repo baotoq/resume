@@ -53,7 +53,7 @@ experience:
         - src: "/api/diagrams/service-map"
           alt: "Upmesh service map"
     bullets:
-      - "Built **.NET** and **Golang** services for the **comments-to-carts** engine, handling **10k+ comments/sec** during flash-sale livestreams: spotting products in Facebook comments, adding them to the buyer's cart and replying within seconds."
+      - "Built **.NET** and **Go** services for the **comments-to-carts** engine: webhooks and **RabbitMQ** absorb peaks of **5k+ comments/sec** during flash-sale livestreams, then workers turn each valid comment into a cart and a checkout link."
       - "Integrated **Stripe** payments and 3rd-party shipping partners into the checkout flow, so buyers could **pay with a card in a few taps** right after commenting."
       - "Built product and order search on **OpenSearch** over **10M+ records**, so sellers could find any item or order instantly."
       - "Ran the team's **Kubernetes infrastructure** alongside feature work: gave each new engineer a ready-to-use **namespace** on their first day and automated every deploy with **FluxCD**."
