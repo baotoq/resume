@@ -19,7 +19,8 @@
     "test:all": "pnpm run test && pnpm run test:e2e",
     "build:pdf": "node scripts/build-pdf.mjs",
     "build:pdf:goals": "node scripts/build-pdf.mjs --goals",
-    "build:readme": "node scripts/build-readme-images.mjs"
+    "build:readme": "node scripts/build-readme-images.mjs",
+    "encrypt:service-map": "node --env-file-if-exists=.env.local scripts/encrypt-service-map.mjs"
   },
   "lint-staged": {
     "*.{js,ts,jsx,tsx,json,css}": [

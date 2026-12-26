@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import Image from "next/image";
 import {
   addTransitionType,
@@ -18,6 +18,8 @@ import {
 
 interface ImageLightboxProps {
   images: string[];
+  alt?: string;
+  fullSizeLink?: boolean;
   index: number;
   onIndexChange: (index: number) => void;
   open: boolean;
@@ -26,6 +28,8 @@ interface ImageLightboxProps {
 
 export function ImageLightbox({
   images,
+  alt,
+  fullSizeLink,
   index,
   onIndexChange,
   open,
@@ -66,6 +70,18 @@ export function ImageLightbox({
           </button>
         </DialogClose>
 
+        {fullSizeLink && (
+          <a
+            href={images[index]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1.5 whitespace-nowrap px-4 py-2.5 rounded-full bg-black/70 text-white text-sm hover:bg-black/90 transition-colors"
+          >
+            Open full size
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+        )}
+
         {images.length > 1 && (
           <>
             <button
@@ -104,10 +120,11 @@ export function ImageLightbox({
             <div className="relative w-full h-full max-h-[95vh]">
               <Image
                 src={images[index]}
-                alt={`Screenshot ${index + 1} of ${images.length}`}
+                alt={alt ?? `Screenshot ${index + 1} of ${images.length}`}
                 fill
                 className="object-contain"
                 sizes="95vw"
+                unoptimized={images[index].startsWith("/api/")}
                 priority
               />
             </div>

@@ -1,0 +1,33 @@
+import { expect, test } from "@playwright/test";
+
+const PIXEL = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+test("shows the service map only after the correct password", async ({
+  page,
+}) => {
+  await page.route("**/api/service-map", (route) => {
+    const request = route.request();
+    if (request.method() === "GET") {
+      return route.fulfill({ contentType: "image/png", body: PIXEL });
+    }
+    const correct = request.postDataJSON().password === "open sesame";
+    return route.fulfill({ status: correct ? 204 : 401 });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "View service map" }).click();
+  const dialog = page.getByRole("dialog");
+
+  await dialog.getByLabel("Password").fill("wrong");
+  await dialog.getByRole("button", { name: "Show diagram" }).click();
+  await expect(dialog.getByRole("alert")).toHaveText(/Wrong password/);
+  await expect(dialog.getByRole("img")).toHaveCount(0);
+
+  await dialog.getByLabel("Password").fill("open sesame");
+  await dialog.getByRole("button", { name: "Show diagram" }).click();
+  await expect(
+    dialog.getByRole("img", { name: "Upmesh service map" }),
+  ).toBeVisible();
+});
