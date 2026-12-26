@@ -1,6 +1,12 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  LoaderCircle,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import {
   addTransitionType,
@@ -120,17 +126,26 @@ export function ImageLightbox({
             }}
           >
             <div className="relative w-full h-full max-h-[95vh]">
-              <Image
-                src={images[index]}
-                alt={
-                  alts?.[index] ?? `Screenshot ${index + 1} of ${images.length}`
-                }
-                fill
-                className="object-contain"
-                sizes="95vw"
-                unoptimized={images[index].startsWith("/api/")}
-                priority
+              <LoaderCircle
+                className="absolute inset-0 m-auto size-8 animate-spin text-white/70 motion-reduce:animate-none"
+                aria-hidden="true"
               />
+              {images.map((src, position) => (
+                <Image
+                  key={src}
+                  src={src}
+                  alt={
+                    alts?.[position] ??
+                    `Screenshot ${position + 1} of ${images.length}`
+                  }
+                  fill
+                  hidden={position !== index}
+                  className="object-contain"
+                  sizes="95vw"
+                  unoptimized={src.startsWith("/api/")}
+                  loading="eager"
+                />
+              ))}
             </div>
           </ViewTransition>
         </div>

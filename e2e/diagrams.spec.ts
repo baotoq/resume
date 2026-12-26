@@ -6,9 +6,11 @@ const PIXEL = Buffer.from(
 );
 
 test("shows the diagrams only after the correct password", async ({ page }) => {
-  await page.route(/\/api\/diagrams/, (route) => {
+  const serviceMap = Promise.withResolvers<void>();
+  await page.route(/\/api\/diagrams/, async (route) => {
     const request = route.request();
     if (request.method() === "GET") {
+      if (request.url().endsWith("service-map")) await serviceMap.promise;
       return route.fulfill({ contentType: "image/png", body: PIXEL });
     }
     const correct = request.postDataJSON().password === "open sesame";
@@ -27,11 +29,14 @@ test("shows the diagrams only after the correct password", async ({ page }) => {
 
   await dialog.getByLabel("Password").fill("open sesame");
   await dialog.getByRole("button", { name: "Show diagrams" }).click();
-  await expect(
-    dialog.getByRole("img", { name: "Upmesh comments-to-carts flow" }),
-  ).toBeVisible();
+  const flow = dialog.getByRole("img", {
+    name: "Upmesh comments-to-carts flow",
+  });
+  await expect(flow).toBeVisible();
 
   await dialog.getByRole("button", { name: "Next image" }).click();
+  await expect(flow).toBeHidden();
+  serviceMap.resolve();
   await expect(
     dialog.getByRole("img", { name: "Upmesh service map" }),
   ).toBeVisible();

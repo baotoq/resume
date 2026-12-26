@@ -37,7 +37,9 @@ describe("ExperienceImageGallery lightbox", () => {
     await openAt(2);
 
     // Assert
-    expect(screen.getByAltText("Screenshot 2 of 3")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Screenshot 2 of 3" }),
+    ).toBeVisible();
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
   });
 
@@ -57,7 +59,9 @@ describe("ExperienceImageGallery lightbox", () => {
     await user.click(screen.getByRole("button", { name: /next image/i }));
 
     // Assert
-    expect(screen.getByAltText("Screenshot 2 of 3")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Screenshot 2 of 3" }),
+    ).toBeVisible();
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
   });
 
@@ -69,7 +73,9 @@ describe("ExperienceImageGallery lightbox", () => {
     await user.click(screen.getByRole("button", { name: /previous image/i }));
 
     // Assert
-    expect(screen.getByAltText("Screenshot 3 of 3")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Screenshot 3 of 3" }),
+    ).toBeVisible();
   });
 
   it("wraps from last to first with the next button", async () => {
@@ -80,7 +86,9 @@ describe("ExperienceImageGallery lightbox", () => {
     await user.click(screen.getByRole("button", { name: /next image/i }));
 
     // Assert
-    expect(screen.getByAltText("Screenshot 1 of 3")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Screenshot 1 of 3" }),
+    ).toBeVisible();
   });
 
   it("navigates with the arrow keys", async () => {
@@ -134,6 +142,8 @@ describe("ExperienceImageGallery lightbox", () => {
     );
 
     // Assert
-    expect(screen.getByAltText("Screenshot 2 of 3")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Screenshot 2 of 3" }),
+    ).toBeVisible();
   });
 });
