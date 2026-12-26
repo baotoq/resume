@@ -40,7 +40,7 @@ experience:
     description: "Upmesh is a pre-Series A E-commerce SaaS startup (raised $10.5M) that lets sellers **sell on Facebook and Instagram livestreams**: viewers comment to buy, and orders are created automatically."
     logo_url: "/upmesh_logo.svg"
     link: "https://www.linkedin.com/company/upmeshlive/home"
-    tech_stack: [".NET", "EF Core", "Go", "gRPC", "RabbitMQ", "MySQL", "PostgreSQL", "Redis", "OpenSearch", "OpenTelemetry", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "Testcontainers", "GitHub"]
+    tech_stack: [".NET", "EF Core", "Go", "gRPC", "RabbitMQ", "MySQL", "PostgreSQL", "Redis", "OpenSearch", "Prometheus", "Grafana", "Docker", "Kubernetes", "FluxCD", "Terraform", "AWS", "Testcontainers", "GitHub"]
     images:
       - "/upmesh/1.png"
       - "/upmesh/2.png"
